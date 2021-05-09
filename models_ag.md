@@ -8,10 +8,10 @@ The assessment of land condition includes the evaluation of slope percent and la
 #### **Name**
 `rcrp_Physical_LandCondition.model3`
 #### **Tools used in the model**
-1. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+1. [Reclassify Field](https://github.com/SERVIR-WA/GALUP/wiki/Tools#reclassify-field)
 2. [Reclassify by table](https://docs.qgis.org/3.4/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#reclassify-by-table)
-3. [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
-4. [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
+3. [Weight Sum of Fields](https://github.com/SERVIR-WA/GALUP/wiki/Tools#weighted-sum-of-fields)
+4. [Zonal Statistics](https://github.com/SERVIR-WA/GALUP/wiki/Tools#zonal-statistics)
 #### **_Input parameters_**
   1. Input layer: Input vector layer.
   2. Land cover: Input raster layer. Land cover is usually comprised of lands with different woodland conditions and built up area.
@@ -39,10 +39,10 @@ Note: when enter multiple field names in the "field", please separate multiple f
 #### **Name**
 `rcrp_Physical_SoilCondition.model3`
 #### **Tools used in the model**
-1. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
-2. [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
-3. [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
-4. [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
+1. [Reclassify Field](https://github.com/SERVIR-WA/GALUP/wiki/Tools#reclassify-field)
+2. [Rescale Field Linearly](https://github.com/SERVIR-WA/GALUP/wiki/Tools#rescale-field-linearly)
+3. [Weight Sum of Fields](https://github.com/SERVIR-WA/GALUP/wiki/Tools#weighted-sum-of-fields)
+4. [Zonal Statistics](https://github.com/SERVIR-WA/GALUP/wiki/Tools#zonal-statistics)
 #### **_Input Parameters_**
 1. InputPolygon: The research area polygon.
 2. Root Zone Depth: The available root zone depth (cm) for crops.
@@ -66,9 +66,9 @@ Finally, the model will generates the "Market_Weighted" value for rating each po
 #### **Name**
 `rcrp_Economic_Market.model3`
 #### **Tools used in the model**
-1. [Distance to Point Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-point-features)
-2. [Rescale Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#rescale-field-linearly)
-3. [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
+1. [Distance to Point Features](https://github.com/SERVIR-WA/GALUP/wiki/Tools#distance-to-point-features)
+2. [Rescale Field Linearly](https://github.com/SERVIR-WA/GALUP/wiki/Tools#rescale-field-linearly)
+3. [Weight Sum of Fields](https://github.com/SERVIR-WA/GALUP/wiki/Tools#weighted-sum-of-fields)
 #### **_Input Parameters_**
 1. InputPolygon: This is the polygon where the potential marketplaces might be located.
 2. LargeCity: The point data that symbolizes the large cities.
@@ -85,9 +85,9 @@ Transport Accessibility model are used to evaluate automobile accessibility in e
 #### **Name**
 `rcrp_Economic_TransportAccessibility.model3`
 #### **Tools used in the model**
-1. [Distance to Line Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-line-features)
-2. [Reclassify Field Linearly](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
-3. [Weight Sum of Fields](https://github.com/chjch/lucis_qgis/wiki/Tools#weighted-sum-of-fields)
+1. [Distance to Line Features](https://github.com/SERVIR-WA/GALUP/wiki/Tools#distance-to-line-features)
+2. [Reclassify Field Linearly](https://github.com/SERVIR-WA/GALUP/wiki/Tools#reclassify-field)
+3. [Weight Sum of Fields](https://github.com/SERVIR-WA/GALUP/wiki/Tools#weighted-sum-of-fields)
 #### **_Input parameters_**
 1. Input Polygon: Input vector layer.
 2. Major Roads: Input vector layer.Roads with the largest capacity  usually are viewed as Major Roads.
@@ -107,8 +107,8 @@ This tool will calculate the Euclidean distance between the Built Area (point fe
 #### **Name**
 `Livestock_BuiltArea.model3`
 #### **Tools used in the model**
-1. [Distance to Point Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-point-features)
-2. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+1. [Distance to Point Features](https://github.com/SERVIR-WA/GALUP/wiki/Tools#distance-to-point-features)
+2. [Reclassify Field](https://github.com/SERVIR-WA/GALUP/wiki/Tools#reclassify-field)
 #### **_Input parameters_**
    1. InputPolygon: The research area polygon.
    2. Built Area: The built area of the research area, point data required.
@@ -131,8 +131,8 @@ This tool will calculate the Euclidean distance between the Major Roads (line fe
 #### **Name**
 `Livestock_MajorRoads.model3`
 #### **Tools used in the model**
-1. [Distance to Line Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-line-features)
-2. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+1. [Distance to Line Features](https://github.com/SERVIR-WA/GALUP/wiki/Tools#distance-to-line-features)
+2. [Reclassify Field](https://github.com/SERVIR-WA/GALUP/wiki/Tools#reclassify-field)
 #### **_Input parameters_**
    1. InputPolygon: The research area polygon.
    2. Major Roads: The major roads of the research area, line data required.
@@ -153,8 +153,8 @@ This model will first assign the Slope value (degree) (raster layer) to the Rese
 #### **Name**
 `Livestock_Slope.model3`
 #### **Tools used in the model**
-1. [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
-2. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+1. [Zonal Statistics](https://github.com/SERVIR-WA/GALUP/wiki/Tools#zonal-statistics)
+2. [Reclassify Field](https://github.com/SERVIR-WA/GALUP/wiki/Tools#reclassify-field)
 #### **_Input parameters_**
    1. InputPolygon: The research area polygon.
    2. Slope: The slope value of the research area, raster data required.
@@ -175,8 +175,8 @@ This model will first assign the Landcover code value (raster layer) to the Rese
 #### **Name**
 `Livestock_SoilFertility.model3`
 #### **Tools used in the model**
-1. [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
-2. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+1. [Zonal Statistics](https://github.com/SERVIR-WA/GALUP/wiki/Tools#zonal-statistics)
+2. [Reclassify Field](https://github.com/SERVIR-WA/GALUP/wiki/Tools#reclassify-field)
 #### **_Input parameters_**
    1. InputPolygon: The research area polygon.
    2. Land Cover: The Landcover code value of the research area, raster data required.
@@ -198,8 +198,8 @@ This tool will generate the centroid of the surface water (polygon feature) and 
 `Livestock_SurfaceWater.model3`
 #### **Tools used in the model**
 1. [Centroid](https://docs.qgis.org/2.6/en/docs/user_manual/processing_algs/qgis/vector_geometry_tools/polygoncentroids.html)
-2. [Zonal Statistics](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics)
-3. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+2. [Zonal Statistics](https://github.com/SERVIR-WA/GALUP/wiki/Tools#zonal-statistics)
+3. [Reclassify Field](https://github.com/SERVIR-WA/GALUP/wiki/Tools#reclassify-field)
 #### **_Input parameters_**
    1. InputPolygon: The research area polygon.
    2. Surface Water: The surface water area of the research area, polygon data required.
@@ -220,8 +220,8 @@ This tool will calculate the Euclidean distance between the Underground Water (l
 #### **Name**
 `Livestock_UndergourndWater.model3`
 #### **Tools used in the model**
-1. [Distance to Line Features](https://github.com/chjch/lucis_qgis/wiki/Tools#distance-to-line-features)
-2. [Reclassify Field](https://github.com/chjch/lucis_qgis/wiki/Tools#reclassify-field)
+1. [Distance to Line Features](https://github.com/SERVIR-WA/GALUP/wiki/Tools#distance-to-line-features)
+2. [Reclassify Field](https://github.com/SERVIR-WA/GALUP/wiki/Tools#reclassify-field)
 #### **_Input parameters_**
    1. InputPolygon: The research area polygon.
    2. Underground Water: The underground water area of the research area, line data required.

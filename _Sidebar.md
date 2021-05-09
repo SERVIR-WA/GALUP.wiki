@@ -2,7 +2,7 @@
 
 - [Home](https://github.com/SERVIR-WA/GALUP/wiki)
 - [Install](https://github.com/SERVIR-WA/GALUP/wiki/Install)
-- [Processing Algorithms](https://github.com/chjch/lucis_qgis/wiki/Tools)
+- [Processing Algorithms](https://github.com/SERVIR-WA/GALUP/wiki/Tools)
   - [Compute AHP Weights](https://github.com/SERVIR-WA/GALUP/wiki/Tools#compute-ahp-weights)
   - [Density of Line Features](https://github.com/SERVIR-WA/GALUP/wiki/Tools#density-of-line-features)
   - [Density of Point Features](https://github.com/SERVIR-WA/GALUP/wiki/Tools#density-of-point-features)
@@ -24,7 +24,7 @@
     - [Market](https://github.com/SERVIR-WA/GALUP/wiki/models_ag#market-economic)
     - [Transport Accessibility](https://github.com/SERVIR-WA/GALUP/wiki/models_ag#transport-accessibility-economic)
   - [Livestock](https://github.com/SERVIR-WA/GALUP/wiki/models_ag#3-livestock)
-    - [Built Area](https://github.com/SERVIR-WA/GALUP/wiki/models_ag#built-areahttps://github.com/SERVIR-WA/GALUP/wiki/models_ag#built-area)
+    - [Built Area](https://github.com/SERVIR-WA/GALUP/wiki/models_ag#built-area)
     - [Grazing Land (IDW Distance-based)](https://github.com/SERVIR-WA/GALUP/wiki/models_ag#grazing-land-idw-distance-based)
     - [Major Roads](https://github.com/SERVIR-WA/GALUP/wiki/models_ag#major-roads)
     - [Slope](https://github.com/SERVIR-WA/GALUP/wiki/models_ag#slope)

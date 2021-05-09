@@ -13,7 +13,7 @@ In this demo, we demonstrate how to calculate the average of slope percent in ea
 
 ***Step 2 -Parameter setup***
 
-After we choose the vector layer and raster layer, we can set parameters in the tool to calculate the mean slope percent in each polygon zone. Firstly, we input Vector layers and Raster layers. Then, we choose ['mean'](https://github.com/chjch/lucis_qgis/wiki/Tools#zonal-statistics) as a statistic to calculates the average of all cells in the value raster that belong to each vector zone. Then we give a name for the output column prefix called `Slp`.
+After we choose the vector layer and raster layer, we can set parameters in the tool to calculate the mean slope percent in each polygon zone. Firstly, we input Vector layers and Raster layers. Then, we choose ['mean'](https://github.com/SERVIR-WA/GALUP/wiki/Tools#zonal-statistics) as a statistic to calculates the average of all cells in the value raster that belong to each vector zone. Then we give a name for the output column prefix called `Slp`.
 
 ![demo1_function_choose](images/demo1_parameters_setting.png)
 
@@ -29,7 +29,7 @@ After we processing the tools, we have a new column in output vector layer calle
 
 Inverse Distance Weighting(IDW) is a tool used to implement an `IDW interpolation`. The tool will conduct and IDW for the `Interpolating Field` of the `Interpolation Layer` and create a raster layer first, then the tool will aggregate these values of cells (by using the mean value) and assign them to the `Input Layer` according to the spatial relationship between the cells and the `Input Layer`. This method assumes that the variable being mapped decreases in influence with distance from its sampled location.
 
-_Learn more about the tool parameter setting of [Inverse Distance Weighting (IDW)](https://github.com/chjch/lucis_qgis/wiki/Tools#inverse-distance-weighting)._
+_Learn more about the tool parameter setting of [Inverse Distance Weighting (IDW)](https://github.com/SERVIR-WA/GALUP/wiki/Tools#inverse-distance-weighting)._
 
 In the following demo, we are going to interpolate the soil PH value at 0-5 cm in a research area called THLD by using the Inverse Distance Weighting (IDW) tool.
 
