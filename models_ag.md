@@ -86,7 +86,7 @@ Transport Accessibility model are used to evaluate automobile accessibility in e
 `rcrp_Economic_TransportAccessibility.model3`
 #### **Tools used in the model**
 1. [Distance to Line Features](https://github.com/SERVIR-WA/GALUP/wiki/Tools#distance-to-line-features)
-2. [Reclassify Field Linearly](https://github.com/SERVIR-WA/GALUP/wiki/Tools#reclassify-field)
+2. [Reclassify Field](https://github.com/SERVIR-WA/GALUP/wiki/Tools#reclassify-field)
 3. [Weight Sum of Fields](https://github.com/SERVIR-WA/GALUP/wiki/Tools#weighted-sum-of-fields)
 #### **_Input parameters_**
 1. Input Polygon: Input vector layer.
