@@ -46,11 +46,12 @@
 1. Open the **QGIS Desktop 3.10.8** program from **Start Menu**.
 2. Check out this [Processing link](https://docs.qgis.org/3.10/en/docs/user_manual/processing/intro.html)
    make sure _Processing_, a [Core Plugin](https://docs.qgis.org/3.10/en/docs/user_manual/plugins/core_plugins/index.html#core-plugins) of QGIS, is **activated**.
+   > :bulb:<br>
    > QGIS has been designed with a plugin architecture. This allows many new
    > features and functions to be easily added to the application. Some of the
    > features in QGIS are actually implemented as [plugins](https://docs.qgis.org/3.10/en/docs/user_manual/plugins/plugins.html).
-3. Open the [Processing Toolbox](https://docs.qgis.org/3.10/en/docs/user_manual/processing/toolbox.html)
-   in the _Menu bar_ or Press `Ctrl+Alt+T`.
+3. Open [Processing Toolbox](https://docs.qgis.org/3.10/en/docs/user_manual/processing/toolbox.html)
+   on the **Menu bar** or Press `Ctrl+Alt+T`.
 4. Click _Add Script to Toolbox_.
 5. Locate the _algorithms_ folder within the _GALUP-master_ folder you
    downloaded from GitHub.
@@ -59,6 +60,5 @@
    [Processing Algorithms](https://docs.qgis.org/3.10/en/docs/user_manual/processing/scripts.html?highlight=processing%20algorithm#input-and-output-types-for-processing-algorithms)
    developed by **GALUP** under the
    [Scripts](https://docs.qgis.org/3.10/en/docs/user_manual/processing/console.html?highlight=scripts#creating-scripts-and-running-them-from-the-toolbox)
-   dropdown menu.
-
+   dropdown menu.<br>
 ![load_tools](images/qgis_load_tools.gif)
