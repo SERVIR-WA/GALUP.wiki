@@ -26,11 +26,11 @@
 
 ## 2. Install PyLUSAT: Python for Land-Use Suitability Analysis Tools
 
-1. Go to [https://github.com/chjch/lucis_qgis](https://github.com/chjch/lucis_qgis).
+1. Go to [https://github.com/SERVIR-WA/GALUP](https://github.com/SERVIR-WA/GALUP).
 2. Click **Code**, and then click **Download ZIP** to download the _lucis\_qgis_
    repository (see image below).<br>
    ![github home](images/download_repo.gif)
-3. Unzip the downloaded `lucis_qgis-master.zip`.
+3. **Unzip** the downloaded `lucis_qgis-master.zip`.
 4. Open the unzipped folder, go to _install_, copy and paste _QGIS 3.10.8_
    (the entire folder) to **QGIS 3.10** root folder, i.e., the installation
    folder (`C:\Program Files (x86)\QGIS 3.10`, if on a 32-bit system).
@@ -40,7 +40,8 @@
    <ol type="a">
       <li><b>Specify the root folder of QGIS:</b> type or paste the path,
       e.g., <code>C:\Program Files (x86)\QGIS 3.10</code>.</li>
-      <li><b>Is the QGIS a long term release [Y/N]</b>: type <i><b>Y</b></i> (case insensitive).</li>
+      <li><b>Is the QGIS a long term release [Y/N]</b>: type <i><b>Y</b></i>
+      (case insensitive).</li>
    </ol>
 7. Press **Enter** key and wait for the installation to complete.<br>
    ![batch_window](images/batch_window.gif)
