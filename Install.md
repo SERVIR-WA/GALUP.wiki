@@ -6,7 +6,7 @@
 2. [Install PyLUSAT](https://github.com/SERVIR-WA/GALUP/wiki/Installation#step-2---tools-installation)
 3. [Load Processing Algorithms in QGIS](https://github.com/SERVIR-WA/GALUP/wiki/Installation#step-3---load-the-tools)
 
-> ：pushpin：<br>
+> :pushpin:<br>
 > To successfully load the Processing Algorithms that the GALUP team
 > developed, the QGIS **3.10.8** version is particularly **REQUIRED**. If you
 > have other version of QGIS installed on your computer, please uninstall it
