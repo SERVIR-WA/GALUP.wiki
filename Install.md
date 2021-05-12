@@ -28,7 +28,8 @@
 
 1. Go to [https://github.com/chjch/lucis_qgis](https://github.com/chjch/lucis_qgis).
 2. Click **Code**, and then click **Download ZIP** to download the _lucis\_qgis_
-   repository (see image below). ![github home](images/test6.gif)
+   repository (see image below).<br>
+   ![github home](images/download_repo.gif)
 3. Unzip the downloaded `lucis_qgis-master.zip`.
 4. Open the unzipped folder, go to _install_, copy and paste _QGIS 3.10.8_
    (the entire folder) to **QGIS 3.10** root folder, i.e., the installation
@@ -36,10 +37,13 @@
 5. Open _QGIS 3.10.8_ you just copied and double-click to **run** the
    `install_pylusat.bat` file.
 6. A pop-up window will ask you two questions:
-   - _Specify the root folder of QGIS:_ type or paste the path, e.g., `C:\Program Files (x86)\QGIS 3.10`.
-   - _Is the QGIS a long term release [Y/N]:_ type _Y_ (case insensitive).
+   <ol type="a">
+      <li><b>Specify the root folder of QGIS:</b> type or paste the path,
+      e.g., <code>C:\Program Files (x86)\QGIS 3.10</code>.</li>
+      <li><b>Is the QGIS a long term release [Y/N]</b>: type <i><b>Y</b></i> (case insensitive).</li>
+   </ol>
+7. Press **Enter** key and wait for the installation to complete.<br>
    ![batch_window](images/batch_window.gif)
-7. Press **Enter** key and wait for the installation to complete.
 
 ## 3. Load Processing Algorithms in QGIS
 
