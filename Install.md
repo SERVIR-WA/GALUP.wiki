@@ -6,8 +6,6 @@
 - Windows Edition: Windows 7 or Windows 10
 - Recommended [RAM](https://en.wikipedia.org/w/index.php?title=Random-access_memory&oldid=1022460601) size: **8 GB**
 
----
-
 ## Installation Steps
 
 1. [Install QGIS 3.10.8](https://github.com/SERVIR-WA/GALUP/wiki/Installation#step-1---tools-download)
@@ -24,15 +22,15 @@
 
 1. Go to [https://qgis.org/en/site/](https://qgis.org/en/site/).
 2. Click  **[Download Now](https://qgis.org/en/site/forusers/download.html)**.
-3. Go to **ALL RELEASES** where you can download _Previous releases of QGIS_
-   _are still available_ [here](https://qgis.org/downloads/).
+3. Go to **ALL RELEASES** where you can download **_Previous releases of QGIS_**
+   **_are still available_** [here](https://qgis.org/downloads/).
 4. Download `QGIS-OSGeo4W-3.10.8-1-Setup-x86_64.exe`, if you are using 64-bit
    system, or download `QGIS-OSGeo4W-3.10.8-1-Setup-x86.exe`, if you are using
    32-bit system.
 5. Double-click the downloaded installation file and follow the installation
    instruction to install **QGIS 3.10.8** on your computer.
 
-### 2. Install PyLUSAT: Python for Land-Use Suitability Analysis Tools
+### 2. Install [PyLUSAT](https://pypi.org/project/pylusat/): Python for Land-Use Suitability Analysis Tools
 
 1. Go to [https://github.com/SERVIR-WA/GALUP](https://github.com/SERVIR-WA/GALUP).
 2. Click **Code**, and then click **Download ZIP** to download the _lucis\_qgis_
