@@ -2,7 +2,7 @@
 
 ## System Requirements
 
-- Operating system: 32-bit or 64-bit version of _Windows_
+- Operating system: 32-bit or 64-bit version of _[Windows](https://www.microsoft.com/en-us/windows/)_
 - Windows Edition: Windows 7 or Windows 10
 - Recommended [RAM](https://en.wikipedia.org/w/index.php?title=Random-access_memory&oldid=1022460601) size: **8 GB**
 
@@ -36,7 +36,7 @@
 2. Click **Code**, and then click **Download ZIP** to download the _lucis\_qgis_
    repository (see image below).<br>
    ![github home](images/download_repo.gif)
-3. **Unzip** the downloaded `lucis_qgis-master.zip`.
+3. **Unzip** the downloaded `GALUP-master.zip`.
 4. Open the unzipped folder, go to _install_, copy and paste _QGIS 3.10.8_
    (the entire folder) to **QGIS 3.10** root folder, i.e., the installation
    folder (`C:\Program Files (x86)\QGIS 3.10`, if on a 32-bit system).
