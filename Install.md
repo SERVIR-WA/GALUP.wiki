@@ -1,6 +1,6 @@
 # Software Installation and Setup
 
-## System Requirements
+## :bell: System Requirements
 
 1. Operating system: 32-bit or 64-bit version of Windows
 2. Windows Edition: Windows 7 or Windows 10
