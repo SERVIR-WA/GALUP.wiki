@@ -1,10 +1,10 @@
 # Software Installation and Setup
 
-## :bell: System Requirements
+## System Requirements
 
-1. Operating system: 32-bit or 64-bit version of Windows
-2. Windows Edition: Windows 7 or Windows 10
-3. Recommended [RAM](https://en.wikipedia.org/w/index.php?title=Random-access_memory&oldid=1022460601) size: 8 GB
+- Operating system: 32-bit or 64-bit version of _Windows_
+- Windows Edition: Windows 7 or Windows 10
+- Recommended [RAM](https://en.wikipedia.org/w/index.php?title=Random-access_memory&oldid=1022460601) size: **8 GB**
 
 ---
 
@@ -20,7 +20,7 @@
 > have other version of QGIS installed on your computer, please uninstall it
 > first.
 
-## 1. Install QGIS 3.10.8
+### 1. Install QGIS 3.10.8
 
 1. Go to [https://qgis.org/en/site/](https://qgis.org/en/site/).
 2. Click  **[Download Now](https://qgis.org/en/site/forusers/download.html)**.
@@ -32,7 +32,7 @@
 5. Double-click the downloaded installation file and follow the installation
    instruction to install **QGIS 3.10.8** on your computer.
 
-## 2. Install PyLUSAT: Python for Land-Use Suitability Analysis Tools
+### 2. Install PyLUSAT: Python for Land-Use Suitability Analysis Tools
 
 1. Go to [https://github.com/SERVIR-WA/GALUP](https://github.com/SERVIR-WA/GALUP).
 2. Click **Code**, and then click **Download ZIP** to download the _lucis\_qgis_
@@ -54,7 +54,7 @@
 7. Press **Enter** key and wait for the installation to complete.<br>
    ![batch_window](images/batch_window.gif)
 
-## 3. Load Processing Algorithms in QGIS
+### 3. Load Processing Algorithms in QGIS
 
 1. Open the **QGIS Desktop 3.10.8** program from **Start Menu**.
 2. Check out this [Processing link](https://docs.qgis.org/3.10/en/docs/user_manual/processing/intro.html)
