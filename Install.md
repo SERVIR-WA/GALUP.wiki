@@ -23,7 +23,7 @@
 1. Go to [https://qgis.org/en/site/](https://qgis.org/en/site/).
 2. Click  **[Download Now](https://qgis.org/en/site/forusers/download.html)**.
 3. Go to **ALL RELEASES** where you can download **_Previous releases of QGIS_**
-   **_are still available_** [here](https://qgis.org/downloads/).
+   **_are still available [here](https://qgis.org/downloads/)_**.
 4. Download `QGIS-OSGeo4W-3.10.8-1-Setup-x86_64.exe`, if you are using 64-bit
    system, or download `QGIS-OSGeo4W-3.10.8-1-Setup-x86.exe`, if you are using
    32-bit system.
