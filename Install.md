@@ -1,5 +1,13 @@
 # Software Installation and Setup
 
+## System Requirements
+
+1. Operating system: 32-bit or 64-bit version of Windows
+2. Windows Edition: Windows 7 or Windows 10
+3. Recommended [RAM](https://en.wikipedia.org/w/index.php?title=Random-access_memory&oldid=1022460601) size: 8 GB
+
+---
+
 ## Installation Steps
 
 1. [Install QGIS 3.10.8](https://github.com/SERVIR-WA/GALUP/wiki/Installation#step-1---tools-download)
