@@ -6,17 +6,18 @@
 - Windows Edition: Windows 7 or Windows 10
 - Recommended [RAM](https://en.wikipedia.org/w/index.php?title=Random-access_memory&oldid=1022460601) size: **8 GB**
 
+> :pushpin:<br>
+> To successfully load the Processing Algorithms that the GALUP team
+> developed, the QGIS **3.10.8** version is particularly **REQUIRED**. To avoid
+> any potential conflicts, please first <ins>perform an uninstallation</ins>
+> before moving forward on this instruction, if another version of QGIS is
+> installed on your computer.
+
 ## Installation Steps
 
 1. [Install QGIS 3.10.8](https://github.com/SERVIR-WA/GALUP/wiki/Installation#step-1---tools-download)
 2. [Install PyLUSAT](https://github.com/SERVIR-WA/GALUP/wiki/Installation#step-2---tools-installation)
 3. [Load Processing Algorithms in QGIS](https://github.com/SERVIR-WA/GALUP/wiki/Installation#step-3---load-the-tools)
-
-> :pushpin:<br>
-> To successfully load the Processing Algorithms that the GALUP team
-> developed, the QGIS **3.10.8** version is particularly **REQUIRED**. If you
-> have other version of QGIS installed on your computer, please uninstall it
-> first.
 
 ### 1. Install QGIS 3.10.8
 
