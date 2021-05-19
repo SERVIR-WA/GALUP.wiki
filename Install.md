@@ -17,8 +17,8 @@
 ## Installation Steps
 
 1. [Install QGIS 3.10.8](https://github.com/SERVIR-WA/GALUP/wiki/Install#1-install-qgis-3108)
-2. [Install PyLUSAT](https://github.com/SERVIR-WA/GALUP/wiki/Install#2-install-pylusat-python-for-land-use-suitability-analysis-tools)
-3. [Load Processing Algorithms in QGIS](https://github.com/SERVIR-WA/GALUP/wiki/Install#3-load-processing-algorithms-in-qgis)
+2. [Install PyLUSAT](https://github.com/SERVIR-WA/GALUP/wiki/Install#-2-install-pylusatpython-for-land-use-suitability-analysis-tools)
+3. [Load Processing Algorithms in QGIS](https://github.com/SERVIR-WA/GALUP/wiki/Install#3-load-the-processing-algorithms-lucis-open-tools-for-qgis)
 
 ### 1. Install QGIS 3.10.8
 
@@ -58,7 +58,7 @@ Python for Land-Use Suitability Analysis Tools</h3>
    </ol>
 6. Open the copied folder (not the old one) and **double-click**
    `install_pylusat.bat` to run it.
-7. A pop-up window will ask you two questions (see the animation below):
+7. A pop-up window will ask you two questions (animation below is for 32-bit):
    <ol type="a">
       <li><b>Specify the root folder of QGIS</b>: Type or paste the same path
       as above, i.e., <code>C:\Program Files (x86)\QGIS 3.10</code> for 32-bit,
