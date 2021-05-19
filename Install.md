@@ -24,8 +24,11 @@
 3. [Load Processing Algorithms in QGIS](https://github.com/SERVIR-WA/GALUP/wiki/Install#3-load-processing-algorithms-in-qgis)
 
 > :bulb:<br>
-> By default, links will open from the current tab on the web browser, to
-> <ins>open a link in a new tab</ins>, press and hold `Ctrl` while clicking.
+> By default, clicking on a link in this page will open the link from the
+> current tab in the current window of the web browser,
+> to <ins>open a link in a **new tab**</ins>, press and hold `Ctrl` while
+> clicking; and to <ins>open a link in a **new window**</ins>,
+> press and hold `Shift` while clicking.
 
 ### 1. Install QGIS 3.10.8
 
