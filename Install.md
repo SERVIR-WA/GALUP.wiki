@@ -78,7 +78,7 @@ Python for Land-Use Suitability Analysis Tools</h3>
    to make sure **_Processing_**, a
    [Core Plugin](https://docs.qgis.org/3.10/en/docs/user_manual/plugins/core_plugins/index.html#core-plugins)
    of QGIS, is **activated**.
-   > :bulb: **Plugins are at the core of QGIS:**<br>
+   > :bulb: **Plugins are at the core of QGIS:**<br> <br>
    > QGIS has been designed with a plugin architecture. This allows many new
    > features and functions to be easily added to the application. Some of the
    > features in QGIS are actually implemented as [plugins](https://docs.qgis.org/3.10/en/docs/user_manual/plugins/plugins.html).
