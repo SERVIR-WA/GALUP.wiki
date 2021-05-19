@@ -87,8 +87,8 @@ Python for Land-Use Suitability Analysis Tools</h3>
    downloaded from GitHub.
 6. Select all the `*.py` files and click **Open**.
 7. Now you can find all
-   [Processing Algorithms](https://docs.qgis.org/3.10/en/docs/user_manual/processing/scripts.html?highlight=processing%20algorithm#input-and-output-types-for-processing-algorithms)
+   [Processing Algorithms](https://docs.qgis.org/3.10/en/docs/user_manual/processing/scripts.html)
    developed by **GALUP** under the
-   [Scripts](https://docs.qgis.org/3.10/en/docs/user_manual/processing/console.html?highlight=scripts#creating-scripts-and-running-them-from-the-toolbox)
+   [Scripts](https://docs.qgis.org/3.10/en/docs/user_manual/processing/console.html#creating-scripts-and-running-them-from-the-toolbox)
    dropdown menu.<br>
 ![load_tools](images/qgis_load_tools.gif)
