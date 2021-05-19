@@ -23,7 +23,7 @@
 2. [Install PyLUSAT](https://github.com/SERVIR-WA/GALUP/wiki/Install#2-install-pylusat-python-for-land-use-suitability-analysis-tools)
 3. [Load Processing Algorithms in QGIS](https://github.com/SERVIR-WA/GALUP/wiki/Install#3-load-processing-algorithms-in-qgis)
 
-> :bulb: **A tip for viewing the links:**<br>
+> :bulb: **A tip for viewing the links:**<br> <br>
 > By default, clicking on a link in this page will open the link from the
 > current tab in the current window of the web browser,
 > to <ins>open a link in a **new tab**</ins>, press and hold `Ctrl` while
