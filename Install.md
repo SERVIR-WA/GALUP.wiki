@@ -3,14 +3,14 @@
 ## System Requirements
 
 - Operating system: 32-bit or 64-bit version of
-  _[Windows](https://www.microsoft.com/en-us/windows/)_.
-- Windows Edition: Windows 7 or Windows 10.
+  _[Windows&reg;](https://www.microsoft.com/en-us/windows/)_.
+- Recommended Windows Edition: **Windows 7**, **Windows 10**.
 - Recommended [RAM](https://en.wikipedia.org/w/index.php?title=Random-access_memory&oldid=1022460601)
   size: **8 GB**
 - Please make sure that you have **_Administrator Privilege_** to the computer
   that you are using to install QGIS.
 
-> :pushpin:<br>
+> :pushpin: **QGIS version 3.10.8 is required**<br>
 > To successfully load the _Processing Algorithms_ that the GALUP team
 > developed, the QGIS **3.10.8** version is particularly **REQUIRED**. To avoid
 > any potential conflicts, please first [perform an uninstallation](https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-10-4b55f974-2cc6-2d2b-d092-5905080eaf98)
@@ -23,16 +23,15 @@
 2. [Install PyLUSAT](https://github.com/SERVIR-WA/GALUP/wiki/Install#2-install-pylusat-python-for-land-use-suitability-analysis-tools)
 3. [Load Processing Algorithms in QGIS](https://github.com/SERVIR-WA/GALUP/wiki/Install#3-load-processing-algorithms-in-qgis)
 
-> :bulb: **A tip for viewing the links:**<br> <br>
-> By default, clicking on a link in this page will open the link from the
-> current tab in the current window of the web browser,
-> to <ins>open a link in a **new tab**</ins>, press and hold `Ctrl` while
-> clicking; and to <ins>open a link in a **new window**</ins>,
-> press and hold `Shift` while clicking.
-
 ### 1. Install QGIS 3.10.8
 
-1. Go to [https://qgis.org/en/site/](https://qgis.org/en/site/).
+1. Go to [https://qgis.org/en/site/](https://qgis.org/en/site/).<br><br>
+   > :bulb: **A tip for viewing external links:**<br>
+   > By default, clicking on a link in this page will open the link from the
+   > _current tab_ in the _current window_ of the web browser,
+   > to <ins>open a link in a **new tab**</ins>, press and hold `Ctrl` while
+   > clicking; to <ins>open a link in a **new window**</ins>,
+   > press and hold `Shift` while clicking.
 2. Click  **[Download Now](https://qgis.org/en/site/forusers/download.html)**.
 3. Go to **ALL RELEASES** where you can download **_Previous releases of QGIS_**
    **_are still available [here](https://qgis.org/downloads/)_**.
