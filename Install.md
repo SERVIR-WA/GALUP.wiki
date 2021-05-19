@@ -2,12 +2,10 @@
 
 ## System Requirements
 
-- Operating system: 32-bit or 64-bit version of [_Windows&reg;_](https://support.microsoft.com/en-us/windows/32-bit-and-64-bit-windows-frequently-asked-questions-c6ca9541-8dce-4d48-0415-94a3faa2e13d).
-- Recommended Windows Edition: **Windows 7**, **Windows 10**.
-- Recommended [RAM](https://en.wikipedia.org/w/index.php?title=Random-access_memory&oldid=1022460601)
-  size: **8 GB**
-- Please make sure that you have **_Administrator Privilege_** to the computer
-  that you are using to install QGIS.
+- _Operating system_: 32-bit or 64-bit version of [Windows&reg;](https://support.microsoft.com/en-us/windows/32-bit-and-64-bit-windows-frequently-asked-questions-c6ca9541-8dce-4d48-0415-94a3faa2e13d).
+- _Recommended Windows edition_: Windows 7, Windows 10.
+- _Recommended memory size_: **8 GB** of [RAM](https://en.wikipedia.org/w/index.php?title=Random-access_memory&oldid=1022460601).
+- _System permission_: **Administrator Privilege** is needed to install QGIS.
 
 > :pushpin: **QGIS 3.10.8 is a MUST**<br>
 > To successfully load the _Processing Algorithms_ that the GALUP team
@@ -44,7 +42,7 @@
 Python for Land-Use Suitability Analysis Tools</h3>
 
 1. Go to [https://github.com/SERVIR-WA/GALUP](https://github.com/SERVIR-WA/GALUP).
-2. Click **Code**, and then click **Download ZIP** to download the _lucis\_qgis_
+2. Click **Code**, and then click **Download ZIP** to download the _GALUP_
    repository (see image below).<br>
    ![github home](images/download_repo.gif)
 3. **Unzip** the downloaded `GALUP-master.zip`.
@@ -58,19 +56,20 @@ Python for Land-Use Suitability Analysis Tools</h3>
       (<ins>entire folder</ins>) and paste to
       <code>C:\Program Files\QGIS 3.10</code>.</li>
    </ol>
-6. Open the copied folder in **QGIS 3.10** root folder and **double-click** to
-   run the `install_pylusat.bat` file.
+6. Open the copied folder (not the old one) and **double-click**
+   `install_pylusat.bat` to run it.
 7. A pop-up window will ask you two questions (see the animation below):
    <ol type="a">
-      <li><b>Specify the root folder of QGIS:</b> type or paste the path,
-      e.g., <code>C:\Program Files (x86)\QGIS 3.10</code>.</li>
-      <li><b>Is the QGIS a long term release [Y/N]</b>: type <i><b>Y</b></i>
-      (case insensitive).</li>
+      <li><b>Specify the root folder of QGIS</b>: Type or paste the same path
+      as above, i.e., <code>C:\Program Files (x86)\QGIS 3.10</code> for 32-bit,
+      or <code>C:\Program Files\QGIS 3.10</code> for 64-bit.</li>
+      <li><b>Is the QGIS a long term release [Y/N]</b>: We indeed installed a
+      "long term release" of QGIS, so type <b>Y</b> (case insensitive).</li>
    </ol>
 8. Press **Enter** key and wait for the installation to complete.<br>
    ![batch_window](images/batch_window.gif)
 
-### 3. Load Processing Algorithms in QGIS
+### 3. Load the _Processing Algorithms_: LUCIS-OPEN Tools for QGIS
 
 1. Open **QGIS Desktop 3.10.8** program from **Start Menu**.
 2. Check out this _Processing_ [_link_](https://docs.qgis.org/3.10/en/docs/user_manual/processing/intro.html)
