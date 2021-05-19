@@ -2,22 +2,30 @@
 
 ## System Requirements
 
-- Operating system: 32-bit or 64-bit version of _[Windows](https://www.microsoft.com/en-us/windows/)_
-- Windows Edition: Windows 7 or Windows 10
-- Recommended [RAM](https://en.wikipedia.org/w/index.php?title=Random-access_memory&oldid=1022460601) size: **8 GB**
+- Operating system: 32-bit or 64-bit version of
+  _[Windows](https://www.microsoft.com/en-us/windows/)_.
+- Windows Edition: Windows 7 or Windows 10.
+- Recommended [RAM](https://en.wikipedia.org/w/index.php?title=Random-access_memory&oldid=1022460601)
+  size: **8 GB**
+- Please make sure that you have **_Administrator Privilege_** to the computer
+  that you are using to install QGIS.
 
 > :pushpin:<br>
 > To successfully load the Processing Algorithms that the GALUP team
 > developed, the QGIS **3.10.8** version is particularly **REQUIRED**. To avoid
-> any potential conflicts, please first <ins>perform an uninstallation</ins>
+> any potential conflicts, please first [perform an uninstallation](https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-10-4b55f974-2cc6-2d2b-d092-5905080eaf98)
 > before moving forward on this instruction, if another version of QGIS is
 > installed on your computer.
 
 ## Installation Steps
 
-1. [Install QGIS 3.10.8](https://github.com/SERVIR-WA/GALUP/wiki/Installation#step-1---tools-download)
-2. [Install PyLUSAT](https://github.com/SERVIR-WA/GALUP/wiki/Installation#step-2---tools-installation)
-3. [Load Processing Algorithms in QGIS](https://github.com/SERVIR-WA/GALUP/wiki/Installation#step-3---load-the-tools)
+1. [Install QGIS 3.10.8](https://github.com/SERVIR-WA/GALUP/wiki/Install#1-install-qgis-3108)
+2. [Install PyLUSAT](https://github.com/SERVIR-WA/GALUP/wiki/Install#2-install-pylusat-python-for-land-use-suitability-analysis-tools)
+3. [Load Processing Algorithms in QGIS](https://github.com/SERVIR-WA/GALUP/wiki/Install#3-load-processing-algorithms-in-qgis)
+
+> :bulb:<br>
+> By default, links will open from the current tab on the web browser, to
+> <ins>open a link in a new tab</ins>, press and hold `Ctrl` while clicking.
 
 ### 1. Install QGIS 3.10.8
 
@@ -31,40 +39,49 @@
 5. Double-click the downloaded installation file and follow the installation
    instruction to install **QGIS 3.10.8** on your computer.
 
-### 2. Install [PyLUSAT](https://pypi.org/project/pylusat/): Python for Land-Use Suitability Analysis Tools
+<h3> 2. Install <a url="https://pypi.org/project/pylusat/">PyLUSAT</a>:
+Python for Land-Use Suitability Analysis Tools</h3>
 
 1. Go to [https://github.com/SERVIR-WA/GALUP](https://github.com/SERVIR-WA/GALUP).
 2. Click **Code**, and then click **Download ZIP** to download the _lucis\_qgis_
    repository (see image below).<br>
    ![github home](images/download_repo.gif)
 3. **Unzip** the downloaded `GALUP-master.zip`.
-4. Open the unzipped folder, go to _install_, copy and paste _QGIS 3.10.8_
-   (the entire folder) to **QGIS 3.10** root folder, i.e., the installation
-   folder (`C:\Program Files (x86)\QGIS 3.10`, if on a 32-bit system).
-5. Open _QGIS 3.10.8_ you just copied and double-click to **run** the
-   `install_pylusat.bat` file.
-6. A pop-up window will ask you two questions:
+4. Open the unzipped folder, go to _install_, and then _QGIS 3.10.8_.
+5. Locate the folder that matches your operating system and then copy and paste
+   the entire folder to **QGIS 3.10** root folder, i.e.,
+   <ol type="a">
+      <li>Copy _pylusat 32-bit_ to <code>C:\Program Files (x86)\QGIS 3.10</code>,
+      if you are using a 32-bit system, or</li>
+      <li>Copy _pylusat 64-bit_ to <code>C:\Program Files\QGIS 3.10</code>,
+      if you are using a 64-bit system.</li>
+   </ol>
+6. Open the copied folder in **QGIS 3.10** root folder and **double-click** to
+   run the `install_pylusat.bat` file.
+7. A pop-up window will ask you two questions (see the animation below):
    <ol type="a">
       <li><b>Specify the root folder of QGIS:</b> type or paste the path,
       e.g., <code>C:\Program Files (x86)\QGIS 3.10</code>.</li>
       <li><b>Is the QGIS a long term release [Y/N]</b>: type <i><b>Y</b></i>
       (case insensitive).</li>
    </ol>
-7. Press **Enter** key and wait for the installation to complete.<br>
+8. Press **Enter** key and wait for the installation to complete.<br>
    ![batch_window](images/batch_window.gif)
 
 ### 3. Load Processing Algorithms in QGIS
 
-1. Open the **QGIS Desktop 3.10.8** program from **Start Menu**.
-2. Check out this [Processing link](https://docs.qgis.org/3.10/en/docs/user_manual/processing/intro.html)
-   make sure _Processing_, a [Core Plugin](https://docs.qgis.org/3.10/en/docs/user_manual/plugins/core_plugins/index.html#core-plugins) of QGIS, is **activated**.
+1. Open **QGIS Desktop 3.10.8** program from **Start Menu**.
+2. Check out this _Processing_ [_link_](https://docs.qgis.org/3.10/en/docs/user_manual/processing/intro.html)
+   to make sure **_Processing_**, a
+   [Core Plugin](https://docs.qgis.org/3.10/en/docs/user_manual/plugins/core_plugins/index.html#core-plugins)
+   of QGIS, is **activated**.
    > :bulb:<br>
    > QGIS has been designed with a plugin architecture. This allows many new
    > features and functions to be easily added to the application. Some of the
    > features in QGIS are actually implemented as [plugins](https://docs.qgis.org/3.10/en/docs/user_manual/plugins/plugins.html).
 3. Open [Processing Toolbox](https://docs.qgis.org/3.10/en/docs/user_manual/processing/toolbox.html)
    on the **Menu bar** or Press `Ctrl+Alt+T`.
-4. Click _Add Script to Toolbox_.
+4. Click _Add Script to Toolbox_ (see the animation below).
 5. Locate the _algorithms_ folder within the _GALUP-master_ folder you
    downloaded from GitHub.
 6. Select all the `*.py` files and click **Open**.
