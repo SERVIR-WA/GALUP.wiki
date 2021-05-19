@@ -8,7 +8,7 @@
 - _System permission_: **Administrator Privilege** is needed to install QGIS.
 
 > :pushpin: **QGIS 3.10.8 is a MUST**<br>
-> To successfully load the _Processing Algorithms_ that the GALUP team
+> To successfully load the _Processing Algorithms_ that the **GALUP** team
 > developed, the QGIS **3.10.8** version is particularly **REQUIRED**. To avoid
 > any potential conflicts, please first [perform an uninstallation](https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-10-4b55f974-2cc6-2d2b-d092-5905080eaf98)
 > before moving forward on this instruction, if another version of QGIS is
@@ -83,7 +83,7 @@ Python for Land-Use Suitability Analysis Tools</h3>
 3. Open [Processing Toolbox](https://docs.qgis.org/3.10/en/docs/user_manual/processing/toolbox.html)
    on the **Menu bar** or Press `Ctrl+Alt+T`.
 4. Click _Add Script to Toolbox_ (see the animation below).
-5. Locate the _algorithms_ folder within the _GALUP-master_ folder you
+5. Locate the _algorithms_ folder within the `GALUP-master` folder you
    downloaded from GitHub.
 6. Select all the `*.py` files and click **Open**.
 7. Now you can find all
