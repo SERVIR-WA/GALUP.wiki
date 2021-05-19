@@ -11,7 +11,7 @@
   that you are using to install QGIS.
 
 > :pushpin:<br>
-> To successfully load the Processing Algorithms that the GALUP team
+> To successfully load the _Processing Algorithms_ that the GALUP team
 > developed, the QGIS **3.10.8** version is particularly **REQUIRED**. To avoid
 > any potential conflicts, please first [perform an uninstallation](https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-10-4b55f974-2cc6-2d2b-d092-5905080eaf98)
 > before moving forward on this instruction, if another version of QGIS is
