@@ -2,15 +2,14 @@
 
 ## System Requirements
 
-- Operating system: 32-bit or 64-bit version of
-  _[Windows&reg;](https://www.microsoft.com/en-us/windows/)_.
+- Operating system: 32-bit or 64-bit version of [_Windows&reg;_](https://support.microsoft.com/en-us/windows/32-bit-and-64-bit-windows-frequently-asked-questions-c6ca9541-8dce-4d48-0415-94a3faa2e13d).
 - Recommended Windows Edition: **Windows 7**, **Windows 10**.
 - Recommended [RAM](https://en.wikipedia.org/w/index.php?title=Random-access_memory&oldid=1022460601)
   size: **8 GB**
 - Please make sure that you have **_Administrator Privilege_** to the computer
   that you are using to install QGIS.
 
-> :pushpin: **QGIS version 3.10.8 is required**<br>
+> :pushpin: **QGIS 3.10.8 is a MUST**<br>
 > To successfully load the _Processing Algorithms_ that the GALUP team
 > developed, the QGIS **3.10.8** version is particularly **REQUIRED**. To avoid
 > any potential conflicts, please first [perform an uninstallation](https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-10-4b55f974-2cc6-2d2b-d092-5905080eaf98)
@@ -49,14 +48,15 @@ Python for Land-Use Suitability Analysis Tools</h3>
    repository (see image below).<br>
    ![github home](images/download_repo.gif)
 3. **Unzip** the downloaded `GALUP-master.zip`.
-4. Open the unzipped folder, go to _install_, and then _QGIS 3.10.8_.
-5. Locate the folder that matches your operating system and then copy and paste
-   the entire folder to **QGIS 3.10** root folder, i.e.,
+4. Open `GALUP-master -> install -> QGIS 3.10.8`.
+5. Locate the folder that matches your operating system:
    <ol type="a">
-      <li>Copy _pylusat 32-bit_ to <code>C:\Program Files (x86)\QGIS 3.10</code>,
-      if you are using a 32-bit system, or</li>
-      <li>Copy _pylusat 64-bit_ to <code>C:\Program Files\QGIS 3.10</code>,
-      if you are using a 64-bit system.</li>
+      <li>for <b>32-bit</b>: Copy <code>pylusat 32-bit</code>
+      (<ins>entire folder</ins>) and paste to
+      <code>C:\Program Files (x86)\QGIS 3.10</code>.</li>
+      <li>for <b>64-bit</b>: Copy <code>pylusat 64-bit</code>
+      (<ins>entire folder</ins>) and paste to
+      <code>C:\Program Files\QGIS 3.10</code>.</li>
    </ol>
 6. Open the copied folder in **QGIS 3.10** root folder and **double-click** to
    run the `install_pylusat.bat` file.
