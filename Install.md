@@ -23,7 +23,7 @@
 ### 1. Install QGIS 3.10.8
 
 1. Go to [https://qgis.org/en/site/](https://qgis.org/en/site/).<br><br>
-   > :bulb: **A tip for viewing external links:**<br>
+   > :bulb: **A tip for viewing external links**<br>
    > By default, clicking on a link in this page will open the link from the
    > _current tab_ in the _current window_ of the web browser,
    > to <ins>open a link in a **new tab**</ins>, press and hold `Ctrl` while
@@ -76,7 +76,7 @@ Python for Land-Use Suitability Analysis Tools</h3>
    to make sure **_Processing_**, a
    [Core Plugin](https://docs.qgis.org/3.10/en/docs/user_manual/plugins/core_plugins/index.html#core-plugins)
    of QGIS, is **activated**.<br> <br>
-   > :bulb: **Plugins are at the core of QGIS:**<br>
+   > :bulb: **Plugins are at the core of QGIS**<br>
    > QGIS has been designed with a plugin architecture. This allows many new
    > features and functions to be easily added to the application. Some of the
    > features in QGIS are actually implemented as [plugins](https://docs.qgis.org/3.10/en/docs/user_manual/plugins/plugins.html).
