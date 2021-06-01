@@ -41,6 +41,9 @@
 <h3> 2. Install <a url="https://pypi.org/project/pylusat/">PyLUSAT</a>:
 Python for Land-Use Suitability Analysis Tools</h3>
 
+> :warning: **Is Internet connected?**<br>
+> Internet connection is required throughout the installation process.
+
 1. Go to [https://github.com/SERVIR-WA/GALUP](https://github.com/SERVIR-WA/GALUP).
 2. Click **Code**, and then click **Download ZIP** to download the _GALUP_
    repository (see image below).<br>
