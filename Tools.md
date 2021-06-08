@@ -15,7 +15,7 @@ The tool is used to calculate weights of important criteria for decision making.
   | Defined AHP weights        	| Use this option if the relationships between each criteria can be measured by certain scales. 	|
   | Random AHP wights          	| Use this option if the relationships between each criteria are unclear.                       	|
 - **List of criteria to weight**: Input all criteria involved in decision making.
-- **Comparison table for creating the reciprocal matrix**: The table is used to compare each criteria in scales. The scale to use in making the judgments is given in following, i.e.,if criteria 1 (row) is 5 times important than criteria 2 (column), you should fill 5 in Pair-wise importance. The results of comparisons table will be entered into a matrix which is processed mathematically to derive the priorities for all criteria.
+- **Comparison table for creating the reciprocal matrix (optional)**: The table is used to compare each criteria in scales. The scale to use in making the judgments is given in following, i.e.,if criteria 1 (row) is 5 times important than criteria 2 (column), you should fill 5 in Pair-wise importance. The results of comparisons table will be entered into a matrix which is processed mathematically to derive the priorities for all criteria.
 
   | Intensity of importnace on an absolute scale | Definition                                                                                                                                        | Explanation                                                                                      |
   |----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
@@ -36,8 +36,8 @@ Calculate density of line features within the specified search radius of each in
 
 - **Input layer**: Input vector layer.
 - **Line layer**: Input line layer.
-- **Cell size for rasterizing line features**: The size of cells, to which the line features are rasterized. The smaller the value, the more precise the outcome, but the longer time will be taken to run the tool.
-- **Search radius**: The search radius created around the polygons to calculate the density. The default set is 0, which means the calculating area is the area of each polygon feature. Units need to be specified.
+- **Cell size for rasterizing line features (optional)**: The size of cells, to which the line features are rasterized. The smaller the value, the more precise the outcome, but the longer time will be taken to run the tool.
+- **Search radius (optional)**: The search radius created around the polygons to calculate the density. The default set is 0, which means the calculating area is the area of each polygon feature. Units need to be specified.
 - **Areal unit**: The desired area units of the output density values.
 - **Output column name**: Name of the column storing distances in the output layer.
 - **Output**: Output vector layer.
@@ -48,8 +48,8 @@ Calculate density of point features within the specified search radius of each i
 
 - **Input layer**: Input vector layer.
 - **Point layer**: Input point layer.
-- **Population field**: Field denoting population values for each point. The population field is the count or quantity to be used in the calculation of a continuous surface.
-- **Search radius**: The search radius created around the polygons to calculate the density. The default set is 0, which means the calculating area is the area of each polygon feature. Units need to be specified.
+- **Population field (optional)**: Field denoting population values for each point. The population field is the count or quantity to be used in the calculation of a continuous surface.
+- **Search radius (optional)**: The search radius created around the polygons to calculate the density. The default set is 0, which means the calculating area is the area of each polygon feature. Units need to be specified.
 - **Areal unit**: The desired area units of the output density values.
 - **Output column name**: Name of the column storing distances in the output layer.
 - **Output**: Output vector layer.
@@ -60,7 +60,7 @@ Calculate distance for each feature in the input data to its nearest neighbor in
 
 - **Input layer**: Input vector layer.
 - **Line layer**: Input line layer.
-- **Cell size for rasterizing line features**: The size of cells, to which the line features are rasterized. The smaller the value, the more precise the outcome, but the longer time will be taken to run the tool.
+- **Cell size for rasterizing line features (optional)**: The size of cells, to which the line features are rasterized. The smaller the value, the more precise the outcome, but the longer time will be taken to run the tool.
 - **Distance method**: Choose between
 [Euclidean Distance](https://www.wikiwand.com/enEuclidean_distance) or
 [Manhattan Distance](https://www.wikiwand.com/enTaxicab_geometry).
@@ -89,7 +89,7 @@ nearest cell with the specified value in the raster layer. You must make sure th
 - **Input**: Input vector layer.
 - **Raster**: Input raster layer.
 - **Cell value**: The value of cells, to which distances are calculated.
-- **No data**: Value should be considered as "no data" in the raster layer.
+- **No data (optional)**: Value should be considered as "no data" in the raster layer.
 - **Distance method**: Choose between
 [Euclidean Distance](https://www.wikiwand.com/en/Euclidean_distance) or
 [Manhattan Distance](https://www.wikiwand.com/en/Taxicab_geometry).
@@ -111,10 +111,10 @@ This function implements an `IDW interpolation`. The power parameter dictates ho
 
 - **Input layer**: Input vector layer, to which will be assigned the interpolated value.
 - **Interpolation layer**: The input features containing the values to be interpolated.
-- **Power parameter for interpolation**: The exponent of distance. This controls the significance of surrounding points on the interpolated value. A higher power results in less influence from distant points. It can be any real number greater than 0, but the most reasonable results will be obtained using values from 0.5 to 3. The default is 2.
-- **Number of neighbors**: An integer value specifying the number of nearest input sample points to be used to perform interpolation. The default is 12points.
-- **Search radius**: Maximum distance used to find neighbors. If not provided, the function will search for all neighbors specified by Number ofNeighbors.
-- **Output data type**: Choose between _integer_ or _float_ (default) output value.
+- **Power parameter for interpolation (optional)**: The exponent of distance. This controls the significance of surrounding points on the interpolated value. A higher power results in less influence from distant points. It can be any real number greater than 0, but the most reasonable results will be obtained using values from 0.5 to 3. The default is 2.
+- **Number of neighbors (optional)**: An integer value specifying the number of nearest input sample points to be used to perform interpolation. The default is 12points.
+- **Search radius (optional)**: Maximum distance used to find neighbors. If not provided, the function will search for all neighbors specified by Number ofNeighbors.
+- **Output data type (optional)**: Choose between _integer_ or _float_ (default) output value.
 - **Output field name**: Name of the column storing distances in the output layer.
 - **Output layer**: Output vector layer.
 
