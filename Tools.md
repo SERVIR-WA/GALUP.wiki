@@ -34,51 +34,51 @@ The tool is used to calculate weights of important criteria for decision making.
 
 Calculate density of line features within the specified search radius of each input polygon features.
 
-- **Input Layer**: Input vector layer.
-- **Line Layer**: Input line layer.
-- **Cell Size for Rasterizing Line Features**: The size of cells, to which the line features are rasterized.
-- **Search Radius**: The search radius created around the polygons to calculate the density. The default set is 0, which means the calculating area is the area of each polygon feature. Units need to be specified.
-- **Areal Unit**: The desired area units of the output density values.
-- **Output Column Name**: Name of the column storing distances in the output layer.
+- **Input layer**: Input vector layer.
+- **Line layer**: Input line layer.
+- **Cell size for rasterizing line features**: The size of cells, to which the line features are rasterized. The smaller the value, the more precise the outcome, but the longer time will be taken to run the tool.
+- **Search radius**: The search radius created around the polygons to calculate the density. The default set is 0, which means the calculating area is the area of each polygon feature. Units need to be specified.
+- **Areal unit**: The desired area units of the output density values.
+- **Output column name**: Name of the column storing distances in the output layer.
 - **Output**: Output vector layer.
 
 ## Density of Point Features
 
 Calculate density of point features within the specified search radius of each input polygon features.
 
-- **Input Layer**: Input vector layer.
-- **Point Layer**: Input point layer.
-- **Population Field**: Field denoting population values for each point. The population field is the count or quantity to be used in the calculation of a continuous surface.
-- **Search Radius**: The search radius created around the polygons to calculate the density. The default set is 0, which means the calculating area is the area of each polygon feature. Units need to be specified.
-- **Areal Unit**: The desired area units of the output density values.
-- **Output Column Name**: Name of the column storing distances in the output layer.
+- **Input layer**: Input vector layer.
+- **Point layer**: Input point layer.
+- **Population field**: Field denoting population values for each point. The population field is the count or quantity to be used in the calculation of a continuous surface.
+- **Search radius**: The search radius created around the polygons to calculate the density. The default set is 0, which means the calculating area is the area of each polygon feature. Units need to be specified.
+- **Areal unit**: The desired area units of the output density values.
+- **Output column name**: Name of the column storing distances in the output layer.
 - **Output**: Output vector layer.
 
 ## Distance to Line Features
 
 Calculate distance for each feature in the input data to its nearest neighbor in the line layer.
 
-- **Input Layer**: Input vector layer.
-- **Line Layer**: Input line layer.
-- **Cell Size for Rasterizing Line Features**: The size of cells, to which the line features are rasterized.
-- **Distance Method**: Choose between
+- **Input layer**: Input vector layer.
+- **Line layer**: Input line layer.
+- **Cell size for rasterizing line features**: The size of cells, to which the line features are rasterized. The smaller the value, the more precise the outcome, but the longer time will be taken to run the tool.
+- **Distance method**: Choose between
 [Euclidean Distance](https://www.wikiwand.com/enEuclidean_distance) or
 [Manhattan Distance](https://www.wikiwand.com/enTaxicab_geometry).
-- **Output Data Type**: Choose between _integer_ or _float_(default) output value.
-- **Output Column Name**: Name of the column storing distances in the output layer.
+- **Output data type**: Choose between _integer_ or _float_(default) output value.
+- **Output column name**: Name of the column storing distances in the output layer.
 - **Output**: Output vector layer.
 
 ## Distance to Point Features
 
 Calculate distance for each feature in the input data to its nearest neighbor in the point dataset.
 
-- **Input Layer**: Input vector layer.
-- **Point Layer**: Input point layer.
-- **Distance Method**: Choose between
+- **Input layer**: Input vector layer.
+- **Point layer**: Input point layer.
+- **Distance method**: Choose between
 [Euclidean Distance](https://www.wikiwand.com/enEuclidean_distance) or
 [Manhattan Distance](https://www.wikiwand.com/enTaxicab_geometry).
-- **Output Data Type**: Choose between _integer_ or _float_(default) output value.
-- **Output Column Name**: Name of the column storing distances in the output layer.
+- **Output data type**: Choose between _integer_ or _float_(default) output value.
+- **Output column name**: Name of the column storing distances in the output layer.
 - **Output** Output vector layer.
 
 ## Distance to Raster Cell
@@ -88,35 +88,35 @@ nearest cell with the specified value in the raster layer. You must make sure th
 
 - **Input**: Input vector layer.
 - **Raster**: Input raster layer.
-- **Cell Value**: The value of cells, to which distances are calculated.
-- **No Data**: Value should be considered as "no data" in the raster layer.
-- **Distance Method**: Choose between
+- **Cell value**: The value of cells, to which distances are calculated.
+- **No data**: Value should be considered as "no data" in the raster layer.
+- **Distance method**: Choose between
 [Euclidean Distance](https://www.wikiwand.com/en/Euclidean_distance) or
 [Manhattan Distance](https://www.wikiwand.com/en/Taxicab_geometry).
-- **Output Data Format**: Choose between _integer_ or _float_ (default) output value.
-- **Output Column Name**: Name of the column storing distances in the output layer.
+- **Output data format**: Choose between _integer_ or _float_ (default) output value.
+- **Output column name**: Name of the column storing distances in the output layer.
 - **Output**: Output vector layer
 
 ## Erase
 
 Erase the part in input layer that overlaps with the erase layer.
 
-- **Input Layer**: Input vector layer.
-- **Erase Layer**: The features to be used to erase coincident features in the input.
+- **Input layer**: Input vector layer.
+- **Erase layer**: The features to be used to erase coincident features in the input.
 - **Output**: Output vector layer.
 
 ## Inverse Distance Weighting
 
 This function implements an `IDW interpolation`. The power parameter dictates how fast the influence to a given location by its nearby objects decays. `idw_cv`, a k-fold cross validation method is offered to determine the most appropriate value of the `power` parameter.
 
-- **Input Layer**: Input vector layer, to which will be assigned the interpolated value.
-- **Interpolation Layer**: The input features containing the values to be interpolated.
-- **Power Parameter for Interpolation**: The exponent of distance. This controls the significance of surrounding points on the interpolated value. A higher power results in less influence from distant points. It can be any real number greater than 0, but the most reasonable results will be obtained using values from 0.5 to 3. The default is 2.
-- **Number of Neighbors**: An integer value specifying the number of nearest input sample points to be used to perform interpolation. The default is 12points.
-- **Search Radius**: Maximum distance used to find neighbors. If not provided, the function will search for all neighbors specified by Number ofNeighbors.
-- **Output Data Type**: Choose between _integer_ or _float_ (default) output value.
-- **Output Field Name**: Name of the column storing distances in the output layer.
-- **Output Layer**: Output vector layer.
+- **Input layer**: Input vector layer, to which will be assigned the interpolated value.
+- **Interpolation layer**: The input features containing the values to be interpolated.
+- **Power parameter for interpolation**: The exponent of distance. This controls the significance of surrounding points on the interpolated value. A higher power results in less influence from distant points. It can be any real number greater than 0, but the most reasonable results will be obtained using values from 0.5 to 3. The default is 2.
+- **Number of neighbors**: An integer value specifying the number of nearest input sample points to be used to perform interpolation. The default is 12points.
+- **Search radius**: Maximum distance used to find neighbors. If not provided, the function will search for all neighbors specified by Number ofNeighbors.
+- **Output data type**: Choose between _integer_ or _float_ (default) output value.
+- **Output field name**: Name of the column storing distances in the output layer.
+- **Output layer**: Output vector layer.
 
 ## Reclassify Field
 
