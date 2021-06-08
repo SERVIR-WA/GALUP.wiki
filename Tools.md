@@ -126,7 +126,7 @@ Reclassify a field in the input table based on predefined rules and store the tr
 - **Field to reclassify**：Transform specific values or ranges of values in a field to specified classes, i.e. reclassifying values 5 as 100 or values 1 to 5 as 100.
 - **Old values**：Old values could be specific values or ranges of values. Specific values or ranges of values should be separated by comma, i.e., for specific values: 1, 2, for ranges of values: 1-5, 5-10. If two ranges are specified, such as 1 to 5 equal to 100 and 5 to 10 equal to 200, the value 5 will usually be assigned to the value 100 and 5.01 will be assigned to 200 as output values.
 - **New values**：New values should correspond to Old specific values or Old ranges of values.
-- **No data value**: If any value in fields cannot be covered by defined Old values, those value will be given a new value. The default value is 1.
+- **No data value (optional)**: If any value in fields cannot be covered by defined Old values, those value will be given a new value. The default value is 1.
 - **Output column name**: Name of the column storing reclassified new values
 - **Output layer**: Output vector layer.
 
@@ -136,8 +136,8 @@ Rescale values in a field into a new bound.
 
 - **Input layer**: Input vector layer.
 - **Field to rescale**: Transform values in a field to a specified continuous scale, i.e., on a 1 to 9 scale
-- **Start/End value for rescaling**: If Start is less than end, the rescaling is in the same direction as values in the input field, i.e., smaller (bigger) values in the input field correspond to smaller (bigger) values in the output.If argument Start is greater than end, the rescaling is in the reverse direction as values in the input field, i.e., smaller (bigger) values in the input field correspond to bigger (smaller) values in the output.
-- **New minimum/maximum**: Values beyond the specified bound will be assigned to Output minimum and Output maximum, depending on which side they are on, i.e., when start value is less than end, values smaller than start value will be recorded as Output minimum.
+- **Start/End value for rescaling (optional)**: If Start is less than end, the rescaling is in the same direction as values in the input field, i.e., smaller (bigger) values in the input field correspond to smaller (bigger) values in the output.If argument Start is greater than end, the rescaling is in the reverse direction as values in the input field, i.e., smaller (bigger) values in the input field correspond to bigger (smaller) values in the output.
+- **New minimum/maximum (optional)**: Values beyond the specified bound will be assigned to Output minimum and Output maximum, depending on which side they are on, i.e., when start value is less than end, values smaller than start value will be recorded as Output minimum.
 - **Output field name**: Name the rescaled field in Input table.
 - **Output layer**: Output vector layer.
 
@@ -223,5 +223,5 @@ Calculate statistics on values of raster within the zones of another dataset.
   | Minority                 	| Determines the value that occurs least often of all cells in the value raster that belong to the same zone as the output cell.                     	|
   | Unique                   	| Count the number of unique value in cells.                                                                                                         	|
   | Range                    	| Calculates the difference between the largest and smallest value of all cells in the value raster that belong to the same zone as the output cell. 	|
-- **No data value**: Value should be considered as "no data" in the raster layer.
+- **No data value (optional)**: Value should be considered as "no data" in the raster layer.
 - **Output layer**: Output vector layer.
