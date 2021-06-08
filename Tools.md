@@ -64,7 +64,7 @@ Calculate distance for each feature in the input data to its nearest neighbor in
 - **Distance method**: Choose between
 [Euclidean Distance](https://www.wikiwand.com/enEuclidean_distance) or
 [Manhattan Distance](https://www.wikiwand.com/enTaxicab_geometry).
-- **Output data type**: Choose between _integer_ or _float_(default) output value.
+- **Output data type (optional)**: Choose between _integer_ or _float_(default) output value.
 - **Output column name**: Name of the column storing distances in the output layer.
 - **Output**: Output vector layer.
 
@@ -77,7 +77,7 @@ Calculate distance for each feature in the input data to its nearest neighbor in
 - **Distance method**: Choose between
 [Euclidean Distance](https://www.wikiwand.com/enEuclidean_distance) or
 [Manhattan Distance](https://www.wikiwand.com/enTaxicab_geometry).
-- **Output data type**: Choose between _integer_ or _float_(default) output value.
+- **Output data type (optional)**: Choose between _integer_ or _float_(default) output value.
 - **Output column name**: Name of the column storing distances in the output layer.
 - **Output** Output vector layer.
 
@@ -93,7 +93,7 @@ nearest cell with the specified value in the raster layer. You must make sure th
 - **Distance method**: Choose between
 [Euclidean Distance](https://www.wikiwand.com/en/Euclidean_distance) or
 [Manhattan Distance](https://www.wikiwand.com/en/Taxicab_geometry).
-- **Output data format**: Choose between _integer_ or _float_ (default) output value.
+- **Output data format (optional)**: Choose between _integer_ or _float_ (default) output value.
 - **Output column name**: Name of the column storing distances in the output layer.
 - **Output**: Output vector layer
 
