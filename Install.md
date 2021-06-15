@@ -28,7 +28,7 @@
    > _current tab_ in the _current window_ of the web browser,
    > to <ins>open a link in a **new tab**</ins>, press and hold `Ctrl` while
    > clicking; to <ins>open a link in a **new window**</ins>,
-   > press and hold `Shift` while clicking.
+   > press and hold <kbd>shift</kbd> while clicking.
 2. Click  **[Download Now](https://qgis.org/en/site/forusers/download.html)**.
 3. Go to **ALL RELEASES** where you can download **_Previous releases of QGIS_**
    **_are still available [here](https://qgis.org/downloads/)_**.
