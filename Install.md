@@ -26,9 +26,9 @@
    > :bulb: **A tip for viewing external links**<br>
    > By default, clicking on a link in this page will open the link from the
    > _current tab_ in the _current window_ of the web browser,
-   > to <ins>open a link in a **new tab**</ins>, press and hold `Ctrl` while
+   > to <ins>open a link in a **new tab**</ins>, press and hold <kbd>Ctrl</kbd> while
    > clicking; to <ins>open a link in a **new window**</ins>,
-   > press and hold <kbd>shift</kbd> while clicking.
+   > press and hold <kbd>Shift</kbd> while clicking.
 2. Click  **[Download Now](https://qgis.org/en/site/forusers/download.html)**.
 3. Go to **ALL RELEASES** where you can download **_Previous releases of QGIS_**
    **_are still available [here](https://qgis.org/downloads/)_**.
@@ -84,7 +84,7 @@ Python for Land-Use Suitability Analysis Tools</h3>
    > features and functions to be easily added to the application. Some of the
    > features in QGIS are actually implemented as [plugins](https://docs.qgis.org/3.10/en/docs/user_manual/plugins/plugins.html).
 3. Open [Processing Toolbox](https://docs.qgis.org/3.10/en/docs/user_manual/processing/toolbox.html)
-   on the **Menu bar** or Press `Ctrl+Alt+T`.
+   on the **Menu bar** or Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>t</kbd>.
 4. Click _Add Script to Toolbox_ (see the animation below).
 5. Locate the _algorithms_ folder within the `GALUP-master` folder you
    downloaded from GitHub.
