@@ -2,16 +2,18 @@
 
 ## System Requirements
 
-- _Operating system_: 32-bit or 64-bit version of [Windows&reg;](https://support.microsoft.com/en-us/windows/32-bit-and-64-bit-windows-frequently-asked-questions-c6ca9541-8dce-4d48-0415-94a3faa2e13d).
+- _Operating system_: 32-bit or 64-bit version of
+  [Windows&reg;](https://tinyurl.com/4jcaub97).
 - _Recommended Windows edition_: Windows 7, Windows 10.
-- _Recommended memory size_: **8 GB** of [RAM](https://en.wikipedia.org/w/index.php?title=Random-access_memory&oldid=1022460601).
+- _Recommended memory size_: **8 GB** of [RAM](https://tinyurl.com/7s53ea9k).
 - _System permission_: **Administrator Privilege** is needed to install QGIS.
 
 > :pushpin: **QGIS 3.10.8 is a MUST**<br>
 > To successfully load the _Processing Algorithms_ that the **GALUP** team
 > developed, the QGIS **3.10.8** version is particularly **REQUIRED**. To avoid
-> any potential conflicts, please first [perform an uninstallation](https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-10-4b55f974-2cc6-2d2b-d092-5905080eaf98)
-> before moving forward on this instruction, if another version of QGIS is
+> any potential conflicts, please first
+> [perform an uninstallation](https://tinyurl.com/2bech66a)
+> before moving forward on this instruction, if *another version* of QGIS is
 > installed on your computer.
 
 ## Installation Steps
@@ -75,16 +77,16 @@ Python for Land-Use Suitability Analysis Tools</h3>
 ### 3. Load the _Processing Algorithms_: LUCIS-OPEN Tools for QGIS
 
 1. Open **QGIS Desktop 3.10.8** program from **Start Menu**.
-2. Check out this _Processing_ [_link_](https://docs.qgis.org/3.10/en/docs/user_manual/processing/intro.html)
-   to make sure **_Processing_**, a
-   [Core Plugin](https://docs.qgis.org/3.10/en/docs/user_manual/plugins/core_plugins/index.html#core-plugins)
+2. Check out this _Processing_ [_link_](https://tinyurl.com/25xc4rjd)
+   to make sure **_Processing_**, a [Core Plugin](https://tinyurl.com/5r5xk5ua)
    of QGIS, is **activated**.<br> <br>
    > :bulb: **Plugins are at the core of QGIS**<br>
    > QGIS has been designed with a plugin architecture. This allows many new
    > features and functions to be easily added to the application. Some of the
-   > features in QGIS are actually implemented as [plugins](https://docs.qgis.org/3.10/en/docs/user_manual/plugins/plugins.html).
-3. Open [Processing Toolbox](https://docs.qgis.org/3.10/en/docs/user_manual/processing/toolbox.html)
-   on the **Menu bar** or Press `Ctrl+Alt+T`.
+   > features in QGIS are actually implemented as
+   > [plugins](https://tinyurl.com/h8ayxjyt).
+3. Open [Processing Toolbox](https://tinyurl.com/h9fpxw7p) on the **Menu bar**
+   or Press `Ctrl+Alt+T`.
 4. Click _Add Script to Toolbox_ (see the animation below).
 5. Locate the _algorithms_ folder within the `GALUP-master` folder you
    downloaded from GitHub.
