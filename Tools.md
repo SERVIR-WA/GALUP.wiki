@@ -1,12 +1,22 @@
 # Tools
 
-This chapter introduces the most frequently used LUCIS-OPEN tools in models. The following tools are:
+This chapter introduces the most frequently used LUCIS-OPEN tools in models.
+The following tools are:
 
 <img vspace="5px" src="images/QGIS_tools.png">
 
 ## Compute AHP Weights
 
-The tool is used to calculate weights of important criteria for decision making. In the Analytic Hierarchy Process (AHP), we arrange these factors, once selected, in a hierarchic structure descending from an overall goal to criteria, subcriteria and alternatives in successive levels. The tool serves two purposes: it provides an overall view of the complex relationships inherent in the situation; and helps the decision maker assess whether the issues in each level are of the same order of magnitude, so he can compare such homogeneous elements accurately. The AHP is rigorously concerned with the scaling problem and what sort of numbers to use, and how to correctly combine the priorities resulting from them. 
+The tool is used to calculate weights of important criteria for decision making.
+In the Analytic Hierarchy Process (AHP), we arrange these factors,
+once selected, in a hierarchic structure descending from an overall goal to
+criteria, subcriteria and alternatives in successive levels.
+The tool serves two purposes: it provides an overall view of the
+complex relationships inherent in the situation; and helps the decision maker
+assess whether the issues in each level are of the same order of magnitude,
+so he can compare such homogeneous elements accurately.
+The AHP is rigorously concerned with the scaling problem and what sort of
+numbers to use, and how to correctly combine the priorities resulting from them. 
 
 - **Weights generating options**:
 
@@ -14,10 +24,14 @@ The tool is used to calculate weights of important criteria for decision making.
   |----------------------------	|-----------------------------------------------------------------------------------------------	|
   | Defined AHP weights        	| Use this option if the relationships between each criteria can be measured by certain scales. 	|
   | Random AHP wights          	| Use this option if the relationships between each criteria are unclear.                       	|
-- **List of criteria to weight**: Input all criteria involved in decision making.
-- **Comparison table for creating the reciprocal matrix (optional)**: The table is used to compare each criteria in scales. The scale to use in making the judgments is given in following, i.e.,if criteria 1 (row) is 5 times important than criteria 2 (column), you should fill 5 in Pair-wise importance. The results of comparisons table will be entered into a matrix which is processed mathematically to derive the priorities for all criteria.
+- **List of criteria to weight**:
+  Input all criteria involved in decision making.
+  The maximum number of criteria in this tool is 10.
 
-  | Intensity of importnace on an absolute scale | Definition                                                                                                                                        | Explanation                                                                                      |
+- **Comparison table for creating the reciprocal matrix (optional)**:
+  The table is used to compare each criteria in scales.
+  The scale to use in making the judgments is given in table that you can use values from 1 (equally important) to 9 (extremely important). 
+  | Intensity of importance | Definition                                                                                                                                        | Explanation                                                                                      |
   |----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
   | 1                                            | Equal importance                                                                                                                                  | Two activities contribute equally to the objective                                               |
   | 3                                            | Moderate importance of one  over another                                                                                                          | Experience and judgement strongly favor one activity over another                                |
@@ -26,9 +40,32 @@ The tool is used to calculate weights of important criteria for decision making.
   | 9                                            | Extreme importance                                                                                                                                | The evidence favoring one activity over another is of the highest  possible order of affirmation |
   | 2,4,6,8                                      | Intermediate values between  the two adjacent judgments                                                                                           | When compromise is needed                                                                        |
   | Reciprocals                                  | If activity i has one of the  above numbers assigned to it when  compared with activity j, then j has  the reciprocal value when compared with i. |                                                                                                  |
-  | Rationals                                    | Ratios arising from the scale                                                                                                                     | If consistency were to be forced by obtaining n numerical values  to span the matrix             |
 
-- **HTML report**: Output HTML report presents the porioriteis for all criteria. The consistency index (CI) in here is compared with the same index obtained as an average over a large number of reciprocal matrices of the same order whose entries are random. If the consistency ratio of CI to that from random matrices is significantly small (carefully specified to be about 10% or less), we accept the estimate. Otherwise, we attempt to improve consistency. 
+  For example, if criteria 1 (row id) is 3 times important than criteria 2
+  (column id), criteria 1 is 9 times important than criteria 3, and criteria 2
+  is 1/3 times important than criteria 3, the comparison table can be created
+  as follows:
+
+  <img src="images/QGIS_AHP_comparison.png" alt= "comtable" width="300">
+
+  In this tool, the value of pair-wise importance must be float. 
+  When the value is fractions (i.e., 1/3, 1/6, 1/7, and 1/9) whose calculation
+  result is a repeating decimal.
+  You should put the following float value into the comparison table.
+
+  <img src="images/QGIS_AHP_Fraction.png" alt= "fraction" width="150">
+
+  The results of the comparisons table will be entered into a matrix
+  which is processed mathematically to derive the priorities for all criteria.
+
+- **HTML report**: Output HTML report presents the porioriteis for all
+  criteria.
+  The consistency index (CI) in here is compared with the same index obtained
+  as an average over a large number of reciprocal matrices of the same order
+  whose entries are random.
+  If the consistency ratio of CI to that from random matrices is
+  significantly small (carefully specified to be about 10% or less),
+  we accept the estimate. Otherwise, we attempt to improve consistency. 
 
 ## Density of Line Features
 
