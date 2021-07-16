@@ -46,14 +46,14 @@ numbers to use, and how to correctly combine the priorities resulting from them.
   is 1/3 times important than criteria 3, the comparison table can be created
   as follows:
 
-  <img src="images/QGIS_AHP_comparison.png" alt= "comtable" width="300">
+  <img src="images/QGIS_AHP_Comparison.png" alt= "comtable" width="300">
 
   In this tool, the value of pair-wise importance must be float. 
   When the value is fractions (i.e., 1/3, 1/6, 1/7, and 1/9) whose calculation
   result is a repeating decimal.
   You should put the following float value into the comparison table.
 
-  <img src="images/QGIS_AHP_Fraction.png" alt= "fraction" width="150">
+  <img src="images/QGIS_AHP_Fraction.svg" alt= "fraction" width="200">
 
   The results of the comparisons table will be entered into a matrix
   which is processed mathematically to derive the priorities for all criteria.
