@@ -31,6 +31,7 @@ numbers to use, and how to correctly combine the priorities resulting from them.
 - **Comparison table for creating the reciprocal matrix (optional)**:
   The table is used to compare each criteria in scales.
   The scale to use in making the judgments is given in table that you can use values from 1 (equally important) to 9 (extremely important). 
+  
   | Intensity of importance | Definition                                                                                                                                        | Explanation                                                                                      |
   |----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
   | 1                                            | Equal importance                                                                                                                                  | Two activities contribute equally to the objective                                               |
@@ -47,6 +48,12 @@ numbers to use, and how to correctly combine the priorities resulting from them.
   as follows:
 
   <img src="images/QGIS_AHP_Comparison.png" alt= "comtable" width="300">
+
+  >  :bulb: **How to understand the comparison table**<br>
+  >  Usually, AHP elicits pairwise comparison judgments by comparing criteria
+  >  one by one in a matrix.
+  >  In this tool, we only compare different criteria once.
+  >  It means that we only input the value in the upper diagonal part of matrix.
 
   In this tool, the value of pair-wise importance must be float. 
   When the value is fractions (i.e., 1/3, 1/6, 1/7, and 1/9) whose calculation
