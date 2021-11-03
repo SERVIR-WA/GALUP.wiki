@@ -1,7 +1,6 @@
 # Table of Contents
-
+- [Home](https://github.com/SERVIR-WA/GALUP/wiki)
 - [Workshop 1: Land-Use Suitability Analysis with QGIS Tools](https://github.com/SERVIR-WA/GALUP/tree/master/training/1_lu/modules)
-  - [Home](https://github.com/SERVIR-WA/GALUP/wiki)
   - [Install](https://github.com/SERVIR-WA/GALUP/wiki/Install)
   - [Processing Algorithms](https://github.com/SERVIR-WA/GALUP/wiki/Tools)
     - [Compute AHP Weights](https://github.com/SERVIR-WA/GALUP/wiki/Tools#compute-ahp-weights)
