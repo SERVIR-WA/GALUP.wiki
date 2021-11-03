@@ -24,7 +24,7 @@
   - [Reference](https://github.com/SERVIR-WA/GALUP/wiki/models_ag#reference)
 - [Workshop 2: Satellite Remote Sensing for Land Use Planning](https://github.com/SERVIR-WA/GALUP/tree/master/training/2_rs)
   - [Home](https://github.com/ecodynlab/GALUP/wiki)
-  - [Scripts](https://github.com/ecodynlab/GALUP/wiki/Scripts)
+  - [Scripts](https://github.com/SERVIR-WA/GALUP/wiki/Scripts)
       - [01_search_and_display](https://github.com/ecodynlab/GALUP/wiki/Scripts#01_search_and_display)
       - [05_time_series](https://github.com/ecodynlab/GALUP/wiki/Scripts#05_time_series)
       - [06_indices_images](https://github.com/ecodynlab/GALUP/wiki/Scripts#06_indices_images)
