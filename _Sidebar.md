@@ -29,6 +29,6 @@
       - [05_time_series](https://github.com/SERVIR-WA/GALUP/wiki/Scripts#05_time_series)
       - [06_indices_images](https://github.com/SERVIR-WA/GALUP/wiki/Scripts#06_indices_images)
   - [GEE Interface](https://github.com/SERVIR-WA/GALUP/wiki/GEE-Interface)
-  - [References](https://github.com/ecodynlab/GALUP/wiki/References)
+  - [References](https://github.com/SERVIR-WA/GALUP/wiki/References)
       - [Module 1](https://github.com/ecodynlab/GALUP/wiki/References#module-1)
       - [Module 3](https://github.com/ecodynlab/GALUP/wiki/References#module-3)
