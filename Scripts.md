@@ -13,7 +13,7 @@
     var IMG_L5=ee.ImageCollection(IMG_L5)
       .filterBounds(geometry) //Filter image footprints to those that intersect rectangle
       .filterDate(ST_DATE, EN_DATE) // Filter images to dates we require
-      .filterMetadata('CLOUD_COVER','less_than',70) // Filter images to ones with less than 20% cloud cover
+      .filterMetadata('CLOUD_COVER','less_than',70) // Filter images to ones with less than 70% cloud cover
       .map(function(image){return image.clip(geometry)}) // Clip images to rectangle
       .median()
       ;
