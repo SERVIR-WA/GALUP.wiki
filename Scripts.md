@@ -4,10 +4,14 @@
     var ST_DATE = '2017-12-01';
     var EN_DATE = '2018-03-01';
     
+    /** CREATE A GEOMETRIC REGION OF INTEREST WITH COORDINATES **/
+    //Comment this out for Exercise 1 and draw a polygon
+    var geometry = ee.Geometry.Rectangle([-1.3, 10.30, -1.60, 10.60]); //rectangle in Northern Ghana
+    
     /** LANDSAT PRODUCTS **/
-    var IMG_L5 = 'LANDSAT/LT05/C01/T1_SR';
-    var IMG_L7 = 'LANDSAT/LE07/C01/T1_SR';
-    var IMG_L8 = 'LANDSAT/LC08/C01/T2_SR';
+    var IMG_L5 = 'LANDSAT/LT05/C01/T1_SR'; //use for years between 1984 and 2012
+    var IMG_L7 = 'LANDSAT/LE07/C01/T1_SR'; //use for years between 1999 and 2021
+    var IMG_L8 = 'LANDSAT/LC08/C01/T2_SR'; // use for years between 2014 and 2021
     
     // Select image product, filter by region, filter by date, filter by cloud cover
     var IMG_L5=ee.ImageCollection(IMG_L5)
@@ -15,7 +19,7 @@
       .filterDate(ST_DATE, EN_DATE) // Filter images to dates we require
       .filterMetadata('CLOUD_COVER','less_than',70) // Filter images to ones with less than 70% cloud cover
       .map(function(image){return image.clip(geometry)}) // Clip images to rectangle
-      .median()
+      .median() //Take the median image in the data collection
       ;
     print(IMG_L5);
     
@@ -24,7 +28,7 @@
       .filterDate(ST_DATE, EN_DATE) // Filter images to dates we require
       .filterMetadata('CLOUD_COVER','less_than',70) // Filter images to ones with less than 20% cloud cover
       .map(function(image){return image.clip(geometry)}) // Clip images to rectangle
-      .median()
+      .median() //Take the median image in the data collection
       ;
     print(IMG_L7);
     
@@ -33,48 +37,55 @@
       .filterDate(ST_DATE, EN_DATE) // Filter images to dates we require
       .filterMetadata('CLOUD_COVER','less_than',70) // Filter images to ones with less than 20% cloud cover
       .map(function(image){return image.clip(geometry)}) // Clip images to rectangle
-      .median()
+      .median() //Take the median image in the data collection
       ;
     print(IMG_L8);
     
     // Set up visualization parameters for showing image in map below
-    var visParams57 = {
+    //parameters for Landsat 5 and 7
+    var visParams57 = { 
       bands: ['B4', 'B3', 'B2'],
-      min: 0,
-      max: 3000,
-      gamma: 1.4,
+      min: 0, //Value to map to 0
+      max: 3000, //Value to map to 255
+      gamma: 1.4, //gamma correction factor controls the brightness
     };
     
-    var visParams08 = {
+    //parameters for Landsat 8
+    var visParams08 = { 
       bands: ['B5', 'B4', 'B3'],
-      min: 0,
-      max: 3000,
-      gamma: 1.4,
+      min: 0, //Value to map to 0
+      max: 3000, //Value to map to 255
+      gamma: 1.4, //gamma correction factor controls the brightness
     };
     
-    Map.centerObject(geometry, 9);
-    Map.addLayer(IMG_L5,visParams57,'Landsat 5');
+    Map.centerObject(geometry, 9); //Center the map at the region of interest
+    // Add image for each satellite to the map
+    Map.addLayer(IMG_L5,visParams57,'Landsat 5'); 
     Map.addLayer(IMG_L7,visParams57,'Landsat 7');
     Map.addLayer(IMG_L8,visParams08,'Landsat 8');
     
-    
-    Export.image.toDrive({
+    //Export the image to Google Drive by clicking 'Run' in task bar
+    Export.image.toDrive({ 
       image: IMG_L5,
       description: 'landsat5',
       scale: 30,
-      region: geometry
+      region: geometry,
+      maxPixels: 1000000000 //default value of maximum pixels
+      //if image size is too large, maxPixels may need to be increased
     });
-    Export.image.toDrive({
+    Export.image.toDrive({ //This will expore the image to Google Drive once run in task bar
       image: IMG_L7,
       description: 'landsat7',
       scale: 30,
-      region: geometry
+      region: geometry,
+      maxPixels: 1000000000 //default value of maximum pixels
     });
-    Export.image.toDrive({
+    Export.image.toDrive({ 
       image: IMG_L8,
       description: 'landsat8',
       scale: 30,
-      region: geometry
+      region: geometry,
+      maxPixels: 1000000000 //1000000000 //default value of maximum pixels
     });
 ## 05_time_series ##
     //input start and end dates of interest
