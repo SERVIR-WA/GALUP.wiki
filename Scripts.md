@@ -1,12 +1,14 @@
 ## 01_search_and_display ##
 
-    /** START AND END DATES (SELECT TIME PERIODS THAT YOU WANT THE DATA FOR) **/ 
-    var ST_DATE = '2017-12-01';
-    var EN_DATE = '2018-03-01';
+    /** START AND END DATES (SELECT TIME PERIODS THAT YOU WANT THE DATA FOR) **/
+    // Dates are specified in the format YYYY-MM-DD
+    var ST_DATE = '2017-12-01'; // Start date
+    var EN_DATE = '2018-03-01'; // End date
     
     /** CREATE A GEOMETRIC REGION OF INTEREST WITH COORDINATES **/
     //Comment this out for Exercise 1 and draw a polygon
-    var geometry = ee.Geometry.Rectangle([-1.3, 10.30, -1.60, 10.60]); //rectangle in Northern Ghana
+    //Format means [xmin, ymin, xmax, ymax]
+    //var geometry = ee.Geometry.Rectangle([-1.60, 10.30, -1.30, 10.60]); //rectangle in Northeastern Ghana
     
     /** LANDSAT PRODUCTS **/
     var IMG_L5 = 'LANDSAT/LT05/C01/T1_SR'; //use for years between 1984 and 2012
@@ -21,14 +23,14 @@
       .map(function(image){return image.clip(geometry)}) // Clip images to rectangle
       .median() //Take the median image in the data collection
       ;
-    print(IMG_L5);
+    print(IMG_L5); // The print statement displays the content of the collection in the console, use this to inspect what is going on
     
     var IMG_L7=ee.ImageCollection(IMG_L7)
       .filterBounds(geometry) //Filter image footprints to those that intersect rectangle
       .filterDate(ST_DATE, EN_DATE) // Filter images to dates we require
       .filterMetadata('CLOUD_COVER','less_than',70) // Filter images to ones with less than 20% cloud cover
       .map(function(image){return image.clip(geometry)}) // Clip images to rectangle
-      .median() //Take the median image in the data collection
+      .median() //Take the median of all pixel values in the image collection
       ;
     print(IMG_L7);
     
@@ -37,7 +39,7 @@
       .filterDate(ST_DATE, EN_DATE) // Filter images to dates we require
       .filterMetadata('CLOUD_COVER','less_than',70) // Filter images to ones with less than 20% cloud cover
       .map(function(image){return image.clip(geometry)}) // Clip images to rectangle
-      .median() //Take the median image in the data collection
+      .median() //Take the median of all pixel values in the image collection
       ;
     print(IMG_L8);
     
@@ -45,9 +47,9 @@
     //parameters for Landsat 5 and 7
     var visParams57 = { 
       bands: ['B4', 'B3', 'B2'],
-      min: 0, //Value to map to 0
-      max: 3000, //Value to map to 255
-      gamma: 1.4, //gamma correction factor controls the brightness
+      min: 100, // Value in the satellite image to translate to darkest pixel in display (0)
+      max: 3500, //Value in the satellite image to translate to brightest pixel in display (255)
+      gamma: 1.5, //gamma correction factor controls the brightness
     };
     
     //parameters for Landsat 8
@@ -87,6 +89,7 @@
       region: geometry,
       maxPixels: 1000000000 //1000000000 //default value of maximum pixels
     });
+
 ## 05_time_series ##
     //input start and end dates of interest
     var ST_DATE = '2015-01-01';
