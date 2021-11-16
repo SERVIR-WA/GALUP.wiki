@@ -90,174 +90,239 @@
       maxPixels: 1000000000 //1000000000 //default value of maximum pixels
     });
 
-## 05_time_series ##
-    //input start and end dates of interest
-    var ST_DATE = '2015-01-01';
-    var END_DATE = '2017-01-01';
+## 02_image_indices_environmental_data ##
     
-    // select image collection to use, in this case Landsat 8
-    var l8 = ee.ImageCollection('LANDSAT/LC08/C01/T1_SR'); 
-    // choose coordinates within Ghana of a region of interest to create a rectangle
-    // This polygon will be the boundary around which the image collection is clipped
+    /** ############################### DEFAULTS  ############################### **/
+    
+    // REGION OF INTEREST
+    var REG_GH = geometry;
+    // NOTE: we are overwriting the variable "geometry" imported above with this variable. 
+    //       ...doing this allows you to potentially use another geometry, say, built using coordinates like this:
+    /**
     var xMin1 = -0.25;
     var yMin1 = 7.45;
     var xMax1 = -0.26;
     var yMax1 = 7.46;
-    
-    var xMin2 = -1.55;
-    var yMin2 = 10.55;
-    var xMax2 = -1.56;
-    var yMax2 = 10.56;
-    
-    var xMin3 = -2.25;
-    var yMin3 = 6.55;
-    var xMax3 = -2.26;
-    var yMax3 = 6.56;
-    
-    //var REG_GH = ee.Geometry.Rectangle([xMin1, yMin1, xMax1, yMax1]);
-    //var REG_GH = ee.Geometry.Rectangle([xMin2, yMin2, xMax2, yMax2]);
-    var REG_GH = ee.Geometry.Rectangle([xMin3, yMin3, xMax3, yMax3]);
+    var REG_GH = ee.Geometry.Rectangle([xMin1, yMin1, xMax1, yMax1]);
+    **/
     
     
-    //create a function to add an NDVI band to an image collection
-    var addNDVI = function(image) {
-      var ndvi = image.normalizedDifference(['B5', 'B4']).rename('NDVI');
-      return image.addBands(ndvi);
+    // SET IMAGE SOURCES
+    var IMG_L5 = 'LANDSAT/LT05/C01/T1_SR';  // FOR 2000 - 2012
+    var IMG_L7 = 'LANDSAT/LE07/C01/T1_SR';  // FOR 2000 - 2012
+    var IMG_L8 = 'LANDSAT/LC08/C01/T1_SR';  // FOR 2017 - Present
+                                            // Remember, the bands of Landsat 5 and 7 are not the same as Lansat 8
+    
+    // SET IMAGE ATTRIBUTES
+    // var MAXCLOUDTHRESH = 50;             // We won't be using this, we will develop a cloud mask instead
+    var YEAR1 = 2000;
+    var YEAR2 = 2010;
+    
+    // SET DATES OF INTEREST
+    var ST_DATE = YEAR1+'-01-01';           // Note, the variable YEAR is defined above 
+    var EN_DATE = YEAR2+'-12-31';           // Note, the variable YEAR is defined above
+    
+    
+    /** ############################### DEFINE FUNCTIONS ############################### **/
+    
+    // RENAMING BANDS [This is a 'helper function' that will allow us to work across all Landsat functions, see in-class discussion]
+    // This function gets us images for out start and end dates, clips them to the region, applies cloud masks, and renames bands.
+    // ...Notice that this is exactly the same as for exercise 1, just a few more lines to help regularize band names.
+    var getLSAT = function(imgColl,REG_GH,stDate,enDate) {
+        var IMG_SR=ee.ImageCollection(imgColl)
+        .filterDate(stDate, enDate)                                                   // Filter images to dates we require
+        .filterBounds(REG_GH)                                                         // Filter image footprints by region
+        .map(function(image){return image.clip(REG_GH)})                              // Clip images to region
+        .map(cloudMask)                                                               // Mask clouds using the 'cloudMask' function
+                                                                                      // NEW: Rename bands to harmonize across sensors
+        .select(['B1','B2','B3','B4','B5','B6','B7','pixel_qa']);                     // Note: These are standard band names in all Landsat products
+        var bNames = ['blu','grn','red','nir','sw1','t1','sw2','pixel_qa'];           // ... we create 'new' band names for Landsat 5 and 7
+        if (imgColl == 'LANDSAT/LC08/C01/T1_SR')                                      // ... if we're looking at Landsat 8 though 
+        {
+          bNames = ['ubl','blu','grn','red','nir','sw1','sw2','pixel_qa'];            // ... we add in the corresponding new names (note ultra-blue, and changes in the thermal and swir2 bands)
+        }
+        var IMG_RN=IMG_SR.select(['B1','B2','B3','B4','B5','B6','B7','pixel_qa'],bNames); // ... we finally extract the only ones we want and rename them to the new names.
+        return IMG_RN;                                                                // Return the image collection with the renamed bands
     };
     
-    //// Get image collection for Landsat 8, filter by region, filter by date, filter by cloud cover
-    var imgCol = ee.ImageCollection(l8
-      .filterBounds(REG_GH)
-      .filterDate(ST_DATE, END_DATE)
-      )
+    // MASKING CLOUDS
+    var cloudMask = function(image) {
+      var qa = image.select('pixel_qa');
+      var cloud = qa.bitwiseAnd(1 << 5)
+                        .and(qa.bitwiseAnd(1 << 7))
+                        .or(qa.bitwiseAnd(1 << 3));
+      var mask2 = image.mask().reduce(ee.Reducer.min());
+      return image.updateMask(cloud.not()).updateMask(mask2);
+      };
     
-    var withNDVI = imgCol.map(addNDVI); //map the NDVI function onto the image collection to add NDVI band
+    // GETTING INDICES (see other indices at the end of the script)
+    var getNDVI = function(image) {
+      var nir = image.select('nir');                                                  // Select the band called 'nir'
+      var red = image.select('red');                                                  // Select the band called 'red'
+      var ind = (nir.subtract(red)).divide(nir.add(red));                             // Divide the difference of the two with the sum of the two
+      var ret = ind.copyProperties({source: image,properties: ['system:time_start']});// Copy over the timestamp of the image (for later use)
+      return ret;                                                                     // Return the index
+      };
     
-    var ndvi = withNDVI.select('NDVI');
+    // OTHER EQUIVALENT TECHNIQUES
+    /**
+    var getNDVI = function(image) {
+      var ind = image.normalizedDifference(['nir', 'red']).rename('NDVI');
+      var ret = ind.copyProperties({source: image,properties: ['system:time_start']});
+      return ret;
+      };
     
-    // Display the result.
-    //var visParams = {bands: ['B4', 'B3', 'B2'], max: 0.3};
-    var ndviParams = {min: -1, max: 1, palette: ['blue', 'white', 'green']};
-    Map.addLayer(ndvi, ndviParams, 'Greenest pixel composite');
-    // Inspect the images selected in the Console to the right
-    print("done");
-    // Define the chart and print it to the console.
+      // ...OR
+    
+    var getNDVI = function(image){
+      var ind = image.expression('(nir-red)/(nir+red)',{'nir':image.select('nir'),'red':image.select('red')}
+      var ret = ind.copyProperties({source: image,properties: ['system:time_start']});
+      return ret;
+      };
+    **/
+    
+    /** ############################### PROCESS ############################### **/
+    
+    // Select image product, filter by region, filter by date, filter by cloud cover
+    /** 
+    // THIS IS HOW WE WERE DOING IT IN THE PAST...
+    var IMG_LT=ee.ImageCollection(IMG_L7)
+      .filterBounds(REG_GH)                                           // Filter image footprints to those that intersect rectangle
+      .filterDate(ST_DATE, EN_DATE)                                   // Filter images to dates we require
+      //.filterMetadata('CLOUD_COVER','less_than',CLOUD_COVER)        // Filter images to ones with less than 70% cloud cover
+      .map(function(image){return image.clip(geometry)})              // Clip images to rectangle
+      .map(cloudMask)                                                 // Apply cloud mask function
+      ;
+    print(IMG_LT);                                                    // Inquire the image collection
+    var MED_LT = IMG_LT.median();                                     // Get median of the image collection
+    print(MED_LT); // The print statement displays the content of the collection in the console, use this to inspect what is going on
+    
+    // NOW, WE WILL SIMPLY CALL THE HELPER FUNCTION
+    **/
+    
+    // var IMG_L5 = 'LANDSAT/LT05/C01/T1_SR';  // FOR 2000 - 2012     // For reference from above
+    // var IMG_L7 = 'LANDSAT/LE07/C01/T1_SR';  // FOR 2000 - 2012
+    // var IMG_L8 = 'LANDSAT/LC08/C01/T1_SR';  // FOR 2017 - Present
+    
+    var IMG_LT = getLSAT(IMG_L5, REG_GH, ST_DATE, EN_DATE);           // Alternative formulation that renames bandnames
+    print(IMG_LT);                                                    // Inquire the image collection
+    var MED_LT = IMG_LT.median();                                     // Get median of the image collection
+    print(MED_LT); // The print statement displays the content of the collection in the console, use this to inspect what is going on
+    
+    // GET NDVI
+    var IMG_IND=IMG_LT.map(getNDVI);                                        // Apply the image index function [CHANGE THIS TO GET ANOTHER INDEX]
+    print(IMG_IND);                                                   // Inquire the image collection
+    var MED_IND = IMG_IND.median();                                   // Get median of the image indices
+    print(MED_IND); // The print statement displays the content of the collection in the console, use this to inspect what is going on
+    
+    /** ############################### VISUALIZE ############################### **/
+    
+    // Visualization parameters are now common for Landsat 5, 7, and 8
+    var visParams = { 
+      bands: ['nir', 'red', 'grn'],
+      min: 0, //Value to map to 0
+      max: 3000, //Value to map to 255
+      gamma: 1.4, //gamma correction factor controls the brightness
+    };
+    
+    var visNDVI = { 
+      min: -0.4, //Value to map to 0
+      max: 0.4, //Value to map to 255
+      palette: ['blue', 'white', 'green'],
+    };
+    
+    
+    Map.centerObject(REG_GH, 9);                      //Center the map at the region of interest
+    Map.addLayer(MED_LT,visParams,'Landsat'); // Add image to the map
+    Map.addLayer(MED_IND,visNDVI,'NDVI'); // Add image to the map
+    
+    /** ############################### PLOT TIME SERIES ############################### **/
+    
     var chart =
-        ui.Chart.image
-            .series({
-              imageCollection: ndvi,
-              region: REG_GH,
-              reducer: ee.Reducer.mean(),
-              scale: 1000,
-              xProperty: 'system:time_start'
+        ui.Chart.image                              // Initiate image                                 
+            .series({                               // Start defining series to plot
+              imageCollection: IMG_IND,             // Image collection to extract from
+              region: REG_GH,                       // Region to average over
+              reducer: ee.Reducer.mean(),           // Aggregating operation to use
+              scale: 1000,                          // Aggregation scale
+              //xProperty: 'system:time_start'
             })
-            .setSeriesNames(['NDVI'])
+            .setSeriesNames(['NDVI'])               // Plotting parameters
             .setOptions({
-              title: 'Average Vegetation Index Value by Date for Forest',
+              title: 'Average Vegetation Index Value by Date',
               hAxis: {title: 'Date', titleTextStyle: {italic: false, bold: true}},
               vAxis: {
-                title: 'Vegetation index (x1e4)',
+                title: 'Vegetation index',
                 titleTextStyle: {italic: false, bold: true}
               },
-              lineWidth: 5,
+              lineWidth: 4,
               maxPixels: 1e11,
               colors: ['e37d05', '1d6b99'],
               curveType: 'function'
               
             });
     print(chart);
-
-## 06_indices_images ##
-    // select image collection and dates of interest
-    var imgColl = 'LANDSAT/LC08/C01/T1_SR';
-    var stDate = '2018-01-01';
-    var enDate = '2019-01-01';
     
-    //select the indices of interest
-    //options: 'evi','ndvi','msavi','savi','vari','ndsi','mndwi','ndmi','msi','ndbi'
-    var ind1 = 'evi'; //change to first index of interest
-    var ind2 = 'ndvi'; //change to second index of interest
+    /** ############################### OTHER ENVIRONMENTAL DATA ############################### **/
     
-    
-    // Select region of interest
-    var REG_CE = geometry;
-    
-    
-    var CLOUDCOV = 50;
-    var YEAR = 2019;
-    
-    /** ############################### DEFAULTS  ############################### **/
-    // DATES
-    var stSEAS1 = YEAR+0+'-01-01'; // RABI Start
-    var enSEAS1 = YEAR+0+'-12-31'; // RABI End
-    //var stSEAS2 = YEAR+0+'-06-01'; // KHARIF Start
-    //var enSEAS2 = YEAR+0+'-10-30'; // KHARIF End
-    
-    // IMAGE SOURCES
-    var IMG_L5 = 'LANDSAT/LT05/C01/T1_SR'; // FOR 2000 - 2012
-    var IMG_L7 = 'LANDSAT/LE07/C01/T1_SR'; // FOR 2000 - 2012
-    var IMG_L8 = 'LANDSAT/LC08/C01/T1_SR'; // FOR 2017 - 2019
-    var imgColls = [IMG_L5, IMG_L7, IMG_L8];
-    
-    /** ############################### FUNCTIONS ############################### **/
-    
-    var getQABits = function(image, start, end, newName) {
-    // Compute the bits we need to extract.
-    var pattern = 0;
-    for (var i = start; i <= end; i++) {
-       pattern += Math.pow(2, i);
-    }
-    // Return a single band image of the extracted QA bits, giving the band
-    // a new name.
-    return image.select([0], [newName])
-                  .bitwiseAnd(pattern)
-                  .rightShift(start);
-    };
-    // Function to mask out cloudy pixels.
-    var cloud_shadows = function(image) {
-      // Select the QA band.
-      var QA = image.select(['pixel_qa']);
-      // Get the internal_cloud_algorithm_flag bit.
-      return getQABits(QA, 3,3, 'cloud_shadows').eq(0);
-      // Return an image masking out cloudy areas.
-    };
-    // Function to mask out cloudy pixels.
-    var clouds = function(image) {
-      // Select the QA band.
-      var QA = image.select(['pixel_qa']);
-      // Get the internal_cloud_algorithm_flag bit.
-      return getQABits(QA, 5,5, 'Cloud').eq(0);
-      // Return an image masking out cloudy areas.
-    };
-    // Function to apply masks
-    var maskClouds = function(image) {
-      var cs = cloud_shadows(image);
-      var c = clouds(image);
-      image = image.updateMask(cs);
-      return image.updateMask(c);
-    };
-    
-    var getLSAT = function(imgColl,REG_CE,stDate,enDate) {
-        var IMG_SR=ee.ImageCollection(imgColl)
-        .filterDate(stDate, enDate) // Filter images to dates we require
-        .filterBounds(REG_CE) //Filter image footprints to those that intersect rectangle
-        .map(function(image){return image.clip(REG_CE)}) // Clip images to rectangle
-        .filterMetadata('CLOUD_COVER','less_than',CLOUDCOV) // Filter images to ones with less than 20% cloud cover
-        .select(['B1','B2','B3','B4','B5','B6','B7','pixel_qa'])
+    // ######### LAND SURFACE ELEVATION
+    var SRTM=ee.Image("CGIAR/SRTM90_V4")
+        .select('elevation')  
+        .clip(geometry)
         ;
-        var bNames = ['blu','grn','red','nir','sw1','t1','sw2','pixel_qa']; // Default for L5, 7
-        if (imgColl == 'LANDSAT/LC08/C01/T1_SR')
-        {
-          bNames = ['ubl','blu','grn','red','nir','sw1','sw2','pixel_qa']; // Change for L8
-        }
-        var IMG_RN=IMG_SR.select(['B1','B2','B3','B4','B5','B6','B7','pixel_qa'],bNames);
-        return IMG_RN;
+    
+    var visSRTM = { 
+      min: 0,  //Value to map to 0
+      max: 800, //Value to map to 255
+      palette: ['blue', 'white', 'green'],
     };
+    Map.addLayer(SRTM,visSRTM,'SRTM Elevation'); // Add image to the map
+    
+    // ######### LAND SURFACE TEMPERATURE
+    var lsTemp=ee.ImageCollection("MODIS/006/MOD11A1")
+        .filterDate(ST_DATE, EN_DATE)                                   // Filter images to dates we require
+        .filterBounds(REG_GH)                                           // Filter image footprints to those that intersect rectangle
+        .map(function(image){return image.clip(geometry)})              // Clip images to rectangle
+        .select('LST_Day_1km')
+      ;
+    var tempMean=lsTemp.mean();
+    
+    var visTEMP = { 
+      min: 15300,  //Value to map to 0
+      max: 15400, //Value to map to 255
+      //palette: ['blue', 'white', 'orange'],
+    };
+    Map.addLayer(tempMean,visTEMP,'LST'); // Add image to the map
+    
+    var chart =
+        ui.Chart.image
+            .series({
+              imageCollection: lsTemp,
+              region: REG_GH,
+              reducer: ee.Reducer.mean(),
+              scale: 1000,
+              //xProperty: 'system:time_start'
+            })
+            .setSeriesNames(['Land Surface Temperature'])
+            .setOptions({
+              title: 'Land Surface Temperature by Date',
+              hAxis: {title: 'Date', titleTextStyle: {italic: false, bold: true}},
+              vAxis: {
+                title: 'LST',
+                titleTextStyle: {italic: false, bold: true}
+              },
+              lineWidth: 1,
+              maxPixels: 1e11,
+              colors: ['e37d05', '1d6b99'],
+              curveType: 'function'
+              
+            });
+    print(chart);
+    
     
     /** ############################### IMAGE INDEX FUNCTIONS ############################### **/
     
-    var getIndices = function(image)
-    {
+    /** Other indices
       var evi = image.expression(
         '2.5 * ((NIR - Red) / (NIR + 6.0 * Red - 7.5 * Blue + 1))', {'NIR': image.select('nir'),'Red': image.select('red'),'Blue': image.select('blu')}
         );
@@ -289,37 +354,5 @@
       var ndbi = image.expression(
       'NDBI = (SWIR - NIR) / (SWIR + NIR)',{'NIR': image.select('nir'),'SWIR': image.select('sw1')}
       );
-      var indCOLL = ee.ImageCollection.fromImages([evi,ndvi,msavi,savi,vari,ndsi,mndwi,ndmi,msi,ndbi]);
-      var bndNames=['evi','ndvi','msavi','savi','vari','ndsi','mndwi','ndmi','msi','ndbi'];
-      var outNames=[];
-      var b;
-      for (b=0;b<bndNames.length;b++)
-      {outNames[b]=bndNames[b]}
-      var indIMG  = indCOLL.toBands().rename(outNames);
-      return(indIMG);
-    };
     
-    
-    var l8 = getLSAT(imgColl,REG_CE,stDate,enDate).mean();
-    var indIMG = getIndices(l8);
-    print(indIMG)
-    
-    
-    var IMG_1 = indIMG.select(ind1);
-    print(IMG_1)
-    var IMG_2 = indIMG.select(ind2);
-    
-    Export.image.toDrive({
-      image: IMG_1,
-      description: 'Landsat8_'+ind1,
-      scale: 30,
-      region: geometry
-    });
-    Export.image.toDrive({
-      image: IMG_2,
-      description: 'Landsat8_'+ind2,
-      scale: 30,
-      region: geometry
-    });
-    
-
+    **/
