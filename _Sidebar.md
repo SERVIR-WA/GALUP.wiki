@@ -26,6 +26,7 @@
   - [Scripts](https://github.com/SERVIR-WA/GALUP/wiki/Scripts)
       - [01_search_and_display](https://github.com/SERVIR-WA/GALUP/wiki/Scripts#01_search_and_display)
       - [02_image_indices_environmental_data](https://github.com/SERVIR-WA/GALUP/wiki/Scripts#02_image_indices_environmental_data)
+      - [03_Landcover_Classification](https://github.com/SERVIR-WA/GALUP/wiki/Scripts#03_landcover_classification)
   - [GEE Interface](https://github.com/SERVIR-WA/GALUP/wiki/GEE-Interface)
   - [References](https://github.com/SERVIR-WA/GALUP/wiki/References)
       - [Module 1](https://github.com/SERVIR-WA/GALUP/wiki/References#module-1)
