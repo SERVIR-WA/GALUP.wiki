@@ -359,6 +359,7 @@
 
 ## 03_Landcover_Classification ##
 
+
     // Note: table comes from the shapefile given to you from the UF team
     // ... geometry is drawn by you. 
     // Note: Make sure the geometry covers the points in the classification table
@@ -376,8 +377,8 @@
     var IMG_L8 = 'LANDSAT/LC08/C01/T1_SR';  // FOR 2017 - Present
     
     // SET IMAGE ATTRIBUTES
-    var YEAR1 = 2019;                       // Note: we keep this the same as we have data from just one year.
-    var YEAR2 = 2019;
+    var YEAR1 = 2020;                       // Note: we keep this the same as we have data from just one year.
+    var YEAR2 = 2020;
     
     // SET DATES OF INTEREST
     var ST_DATE = YEAR1+'-01-01';           // Note, the variable YEAR is defined above 
@@ -550,6 +551,7 @@
       palette: ['blue', 'white', 'green'],
     };
     
+    /**
     var palette = [
       'FFFFFF', //0 Nodata?
       'FFFF33', //1 Agriculture
@@ -558,10 +560,22 @@
       'CC0000', //4 Urban
       '0000CC', //5 Water
       ];
+    **/
+    
+    var palette = [
+      'FFFFFF', // 0 Nodata?
+      '9aa4a6', // 1 Bare
+      'fbe839', // 2 Cropland
+      'e5071d', // 3 Built up
+      '0c8000', // 4 Forest
+      'a3d06c', // 5 Herbaceous
+      'b6ab08', // 6 Shrub
+      '030edb', // 7 Water
+      ];
     
     Map.centerObject(REG_GH, 9);                              //Center the map at the region of interest
     Map.addLayer(table,{},'Sampling ponits');                 // Add sampling shapefile to the map
     Map.addLayer(IMG_LTX.median(),visParams,'Landsat');       // Add image to the map
-    Map.addLayer(classified,{min: 0, max: 5, palette: palette},'Land cover');
+    Map.addLayer(classified,{min: 0, max: 7, palette: palette},'Land cover');
     
     
