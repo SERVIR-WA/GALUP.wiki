@@ -360,6 +360,7 @@
 ## 03_Landcover_Classification ##
 
 
+
     // Note: table comes from the shapefile given to you from the UF team
     // ... geometry is drawn by you. 
     // Note: Make sure the geometry covers the points in the classification table
@@ -369,7 +370,7 @@
     // REGION OF INTEREST
     var REG_GH = geometry;
     
-    var label = 'LCODE';                    // This is the field containing the land cover class coded as a number.
+    // var label = 'LCODE';                    // This is the field containing the land cover class coded as a number.
     
     // SET IMAGE SOURCES
     var IMG_L5 = 'LANDSAT/LT05/C01/T1_SR';  // FOR 2000 - 2012
@@ -377,8 +378,8 @@
     var IMG_L8 = 'LANDSAT/LC08/C01/T1_SR';  // FOR 2017 - Present
     
     // SET IMAGE ATTRIBUTES
-    var YEAR1 = 2020;                       // Note: we keep this the same as we have data from just one year.
-    var YEAR2 = 2020;
+    var YEAR1 = 2019;                       // Note: we keep this the same as we have data from just one year.
+    var YEAR2 = 2019;
     
     // SET DATES OF INTEREST
     var ST_DATE = YEAR1+'-01-01';           // Note, the variable YEAR is defined above 
@@ -484,6 +485,8 @@
     var IMG_IND = IMG_IND.addBands(IMG_LTX.map(getVARI).median());
     
     /** ############################### CLASSIFY ############################### **/
+    var table = table2;
+    var label='LCODE2';
     
     // add a random column (by default named 'random'), will contain random numbers between 0-1
     table = table.randomColumn();
@@ -492,8 +495,8 @@
     var test_samp = table.filter(ee.Filter.lte('random',0.2));  // 20% testing
     
     // Select the image you want to classify with
-    var IMG_CLS = IMG_IND;
-    //var IMG_CLS = LTX_MED;
+    //var IMG_CLS = IMG_IND;
+    var IMG_CLS = LTX_MED;
     
     // SAMPLE FROM GROUND-TRUTH LOCATIONS
     var training = IMG_CLS.sampleRegions({
@@ -517,7 +520,7 @@
     //var classifier = ee.Classifier.minimumDistance().train(training,label);
     //var classifier = ee.Classifier.libsvm().train(training,label);
     //var classifier = ee.Classifier.smileCart().train(training,label);
-    var classifier = ee.Classifier.smileRandomForest(20).train(training,label);
+    var classifier = ee.Classifier.smileRandomForest(10).train(training,label);
     
     // Get a confusion matrix representing resubstitution accuracy.
     var trainAccuracy = classifier.confusionMatrix();
@@ -527,11 +530,10 @@
     // Overlay the points on the imagery to get training.
     var classified = IMG_CLS.classify(classifier,'Classified');         // Classify the input imagery.
     
-    
     // VALIDATE
     var testclass = testing.classify(classifier,'Classified');          // Apply the classifier on the testing data.
     print(testclass);
-    var testAccuracy = testclass.errorMatrix('LCODE', 'Classified');    // Compute confusion matrix
+    var testAccuracy = testclass.errorMatrix(label, 'Classified');    // Compute confusion matrix
     print('Validation error matrix: ', testAccuracy);                   // Testing confusion matrix
     print('Validation overall accuracy: ', testAccuracy.accuracy());    // Validation accuracy
     
@@ -562,7 +564,7 @@
       ];
     **/
     
-    var palette = [
+    var palette1 = [
       'FFFFFF', // 0 Nodata?
       '9aa4a6', // 1 Bare
       'fbe839', // 2 Cropland
@@ -573,9 +575,39 @@
       '030edb', // 7 Water
       ];
     
+    var palette2 = [
+      'FFFFFF', // 0 Nodata?
+      'BEC5C6',//Bare_Bare soil
+      '9AA4A6',//Bare_Rocky land
+      'C5C4B3',//Bare_Sandy area
+      'FBE839',//Cropland_Agriculture
+      'E5D005',//Cropland_Agriculture in shallows and recession
+      'C4B204',//Cropland_Cropland and fallow with oil palm
+      'C7A309',//Cropland_Irrigated agriculture
+      'AB0515',//Developed_Open mine
+      'E5071D',//Developed_Settlements
+      '546113',//Forest_Degraded forest
+      '0C8000',//Forest_Forest
+      '1E625C',//Forest_Gallery and riparian forest
+      '2B8D84',//Forest_Mangrove
+      '10AC00',//Forest_Plantation
+      '18FE00',//Forest_Swamp forest
+      'CAE4AA',//Herbaceous_Bowe
+      'A3D06C',//Herbaceous_Herbaceous savanna
+      '7DB43A',//Herbaceous_Steppe
+      'FCF7B2',//Shrub_Sahelian shortgrass savana
+      'F6D238',//Shrub_Savanna
+      'EFF509',//Shrub_Shrubland
+      'CDD208',//Shrub_Thicket
+      'A19607',//Shrub_Woodland
+      '030EDB',//Water bodies_Water bodies
+      '0199DD',//Water bodies_Wetland floodplain
+      ];
+    
     Map.centerObject(REG_GH, 9);                              //Center the map at the region of interest
     Map.addLayer(table,{},'Sampling ponits');                 // Add sampling shapefile to the map
     Map.addLayer(IMG_LTX.median(),visParams,'Landsat');       // Add image to the map
-    Map.addLayer(classified,{min: 0, max: 7, palette: palette},'Land cover');
+    //Map.addLayer(classified,{min: 0, max: 7,  palette: palette1},'Land cover 1');
+    Map.addLayer(classified,{min: 0, max: 25, palette: palette2},'Land cover 2');
     
     
